@@ -109,6 +109,15 @@ const PROJECTS = [
     tech: ["C++20", "JUCE 8", "VST3 · AU"],
   },
   {
+    id: "graindoor",
+    name: "GRAINDOOR",
+    icon: "assets/apps/graindoor.png",
+    status: "soon",
+    tagline: { es: "Plugin de audio: efecto granular de texturas.", en: "Audio plugin: a granular texture effect." },
+    description: { es: "Un efecto granular para Ableton Live que graba sin parar el audio que le entra y lo trocea en granos en tiempo real: nubes (CLOUD), glitches rítmicos (GLITCH) y capas armónicas en escala (HARMONIC), siempre a tempo y en tono. Con una vista simple de cuatro knobs, el botón EVOLVE que genera variaciones con historial, CATCH para capturar un bucle y arrastrarlo al DAW como WAV, modulación con LFOs, envelope y step sequencer, y delay y reverb propios.", en: "A granular effect for Ableton Live that keeps recording the audio coming in and chops it into grains in real time: clouds (CLOUD), rhythmic glitches (GLITCH) and in-scale harmonic layers (HARMONIC), always in tempo and in key. With a simple four-knob view, an EVOLVE button that generates variations with history, CATCH to capture a loop and drag it into your DAW as a WAV, modulation with LFOs, an envelope and a step sequencer, and its own delay and reverb." },
+    tech: ["C++20", "JUCE 8", "VST3 · AU"],
+  },
+  {
     id: "tienda",
     name: "djokobeatz.com",
     icon: "assets/apps/tienda.png",

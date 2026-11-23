@@ -52,6 +52,7 @@ no libraries.
 | <img src="assets/apps/bruto.png" width="32" /> | BRUTO | Audio plugin: a saturator for bass and 808s (C++, JUCE) · *coming soon* |
 | <img src="assets/apps/delirium.png" width="32" /> | DELIRIUM | Audio plugin: a multi-effect pedalboard for melodies (C++, JUCE) · *coming soon* |
 | <img src="assets/apps/switchblade.png" width="32" /> | Switchblade | Audio plugin: a sampler and chopper for Ableton Live (C++, JUCE) · *coming soon* |
+| <img src="assets/apps/graindoor.png" width="32" /> | GRAINDOOR | Audio plugin: a granular texture effect (C++, JUCE) · *coming soon* |
 | <img src="assets/apps/tienda.png" width="32" /> | djokobeatz.com | Stripe payments, files on Cloudflare R2 and signed downloads (payments switched off for now; the site is my music portfolio) |
 
 ## How it's built

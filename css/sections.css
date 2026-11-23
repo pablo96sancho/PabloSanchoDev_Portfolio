@@ -3,8 +3,10 @@
    ========================================================================== */
 
 /* ---------- Sobre mí ---------- */
+/* Sin ancho máximo: el texto ocupa todo el ancho de la ventana y se adapta al
+   redimensionarla, igual que la rejilla de Proyectos. */
 .about {
-  max-width: 62ch;
+  max-width: none;
 }
 
 .about__head {

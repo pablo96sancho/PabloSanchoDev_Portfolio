@@ -1,11 +1,12 @@
-"""Iconos de BRUTO, DELIRIUM y Switchblade para el portfolio, sacados de sus
+"""Iconos de BRUTO, DELIRIUM, Switchblade y GRAINDOOR para el portfolio, sacados de sus
 interfaces y con la silueta de Djoko_vox (igual que GhostVerb):
 
 - BRUTO: el frontal del plugin (panel, tornillos y el knob DRIVE de engranaje).
 - DELIRIUM: la pantalla estéreo del plugin, con un garabato rojo que insinúa una D.
 - Switchblade: el ][ rojo del logo, con la onda de colores de los chops cortada.
+- GRAINDOOR: una onda de audio que se rompe en granos.
 
-Uso: python3 tools/render_plugins.py  →  assets/apps/{bruto,delirium,switchblade}.png (256 px)
+Uso: python3 tools/render_plugins.py  →  assets/apps/{bruto,delirium,switchblade,graindoor}.png (256 px)
 """
 import math
 import random
@@ -271,7 +272,57 @@ def switchblade():
     finish(img, "switchblade")
 
 
+# ---------------------------------------------------------------- GRAINDOOR
+# Variante "H2": una onda de audio blanca que, hacia la derecha, se rompe en granos
+# (cuadrados) que se separan, se dispersan y se vuelven rojos. Lo que hace el plugin.
+def graindoor(n=19, start=0.36, bw=4.6, seed=1):
+    img = background()
+    rnd = random.Random(seed)
+    cy = W / 2
+    x_a, x_b = 34 * S, 222 * S
+    # Envolvente con dos golpes, como una frase
+    amps = []
+    for i in range(n):
+        u = i / (n - 1)
+        env = 0.28 + 0.72 * (math.exp(-((u - 0.18) / 0.16) ** 2) + 0.85 * math.exp(-((u - 0.62) / 0.2) ** 2))
+        amps.append(min(1, env) * (0.7 + 0.3 * rnd.random()) * 80 * S)
+    solid = Image.new("L", (W, W), 0)
+    ds = ImageDraw.Draw(solid)
+    lw, lr = Image.new("L", (W, W), 0), Image.new("L", (W, W), 0)
+    dw, dr = ImageDraw.Draw(lw), ImageDraw.Draw(lr)
+    hb = bw * S
+    for i, a in enumerate(amps):
+        u = i / (n - 1)
+        x = x_a + u * (x_b - x_a)
+        t = (u - start) / (1 - start)  # 0: barra entera, 1: deshecha del todo
+        if t <= 0:
+            ds.rounded_rectangle((x - hb, cy - a, x + hb, cy + a), hb, fill=255)
+            continue
+        step = 2 * hb * (1.05 + 0.5 * t)
+        k = int(a * 2 / step)
+        for j in range(k + 1):
+            y = cy - a + j * (2 * a / max(1, k))
+            if rnd.random() < t * 0.45:
+                continue
+            jx = rnd.uniform(-1, 1) * t ** 1.4 * 16 * S
+            jy = rnd.uniform(-1, 1) * t ** 1.4 * 14 * S
+            r = hb * (1 - 0.5 * t) * rnd.uniform(0.8, 1.05)
+            alpha = int(255 * (1 - 0.45 * t ** 1.5))  # más tenues al alejarse
+            d = dr if rnd.random() < 0.15 + 0.6 * t else dw
+            d.rounded_rectangle(circle(x + jx, y + jy, r), r * 0.45, fill=alpha)
+    glow(img, lr.filter(ImageFilter.GaussianBlur(20 * S)).point(lambda v: min(255, v * 3)), RED, 10 * S, 0.5)
+    shadow(img, solid, 5 * S, 8 * S, 170)
+    glow(img, solid, (255, 255, 255), 9 * S, 0.3)
+    img.paste(vgradient((W, W), (255, 255, 255), (196, 198, 206)), (0, 0), solid)
+    glow(img, lr, RED, 5 * S, 0.9)
+    glow(img, lw, (255, 255, 255), 4 * S, 0.35)
+    img.paste((255, 58, 66), (0, 0), lr)
+    img.paste(WHITE, (0, 0), lw)
+    finish(img, "graindoor")
+
+
 if __name__ == "__main__":
     bruto()
     delirium()
     switchblade()
+    graindoor()
