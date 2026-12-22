@@ -9,7 +9,7 @@ const WALLPAPER_CREDITS = [
   "Orion Nebula · Roman · NASA, STScI, Caltech/IPAC",
   "Cosmic Cliffs · Webb · NASA, ESA, CSA, STScI",
 ];
-const START_WINDOWS = ["contact", "finder"]; // la última queda delante
+const START_WINDOWS = ["finder"]; // en ordenador; la Terminal se abre desde el Dock o el menú
 
 // ---------- Fondo de escritorio ----------
 function setWallpaper(index, animate) {
@@ -165,7 +165,7 @@ function init() {
 
   // Las ventanas iniciales aparecen una detrás de otra (en móvil, sin animar ni hacer scroll)
   if (MOBILE.matches) {
-    START_WINDOWS.forEach((id) => Windows.get(id).classList.add("is-open"));
+    ["finder", "contact"].forEach((id) => Windows.get(id).classList.add("is-open"));
     Windows.syncDock();
   } else {
     START_WINDOWS.forEach((id, i) => setTimeout(() => Windows.open(id), 250 + i * 140));
