@@ -33,6 +33,7 @@ no libraries.
 - 🪟 **macOS windows:** drag them, bring them to the front, double-click to zoom and minimize them into their Dock icon.
 - 📁 **A real Finder:** the sidebar switches sections inside the same window, and ‹ › go back and forward.
 - ⌨️ **Contact terminal:** understands `help`, `whoami`, `projects`, `email` (and copies it), `linkedin`, `open stack`, `lang es`… with history (↑ ↓) and Tab completion. Suggestions below for anyone who'd rather not type.
+- 🗂️ **"In development" folder** on the desktop, with the projects I'm building right now.
 - 🧲 **Dock** with hover magnification and a bounce when a window opens.
 - 📦 **"Latest releases" widget:** reads each app's latest release live from the GitHub API.
 - 📱 **Mobile:** windows stack, the Dock becomes the navigation and each project's details slide up as a sheet.
@@ -53,6 +54,8 @@ no libraries.
 | <img src="assets/apps/delirium.png" width="32" /> | DELIRIUM | Audio plugin: a multi-effect pedalboard for melodies (C++, JUCE) · *coming soon* |
 | <img src="assets/apps/switchblade.png" width="32" /> | Switchblade | Audio plugin: a sampler and chopper for Ableton Live (C++, JUCE) · *coming soon* |
 | <img src="assets/apps/graindoor.png" width="32" /> | GRAINDOOR | Audio plugin: a granular texture effect (C++, JUCE) · *coming soon* |
+| <img src="assets/apps/neto.png" width="32" /> | NETO | iPhone app to track your money (Swift, SwiftUI) · *in development* |
+| <img src="assets/apps/backer.png" width="32" /> | BACKER | Audio plugin: doubles, harmonies and ad-libs (C++, JUCE) · *in development* |
 | <img src="assets/apps/tienda.png" width="32" /> | djokobeatz.com | Stripe payments, files on Cloudflare R2 and signed downloads (payments switched off for now; the site is my music portfolio) |
 
 ## How it's built
@@ -103,6 +106,10 @@ python3 tools/render_logo.py
 ## Credits
 
 - Technology logos: [Simple Icons](https://simpleicons.org) (CC0).
+- Wallpapers, cropped and resized:
+  - [Carina Nebula Complex](https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/), Nancy Grace Roman Space Telescope. NASA, STScI, Caltech/IPAC; image processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA Goddard).
+  - [Orion Nebula](https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/), Nancy Grace Roman Space Telescope. NASA, STScI, Caltech/IPAC; image processing: Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Dario Fadda (STScI), Maxime Rizzo (NASA Goddard).
+  - [Cosmic Cliffs](https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/), James Webb Space Telescope. NASA, ESA, CSA, STScI.
 
 ---
 

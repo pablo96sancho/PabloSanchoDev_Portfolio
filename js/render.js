@@ -23,6 +23,7 @@ const SIDEBAR_ICONS = {
   projects: '<path d="M3 7.5a2 2 0 0 1 2-2h4.2l2 2H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   stack: '<path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12.2l8.5 4.5 8.5-4.5"/><path d="M3.5 16.2l8.5 4.5 8.5-4.5"/>',
   contact: '<rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7 9.5l3 2.5-3 2.5"/><path d="M12.5 15h4.5"/>',
+  dev: '<path d="M8.5 7.5L4 12l4.5 4.5"/><path d="M15.5 7.5L20 12l-4.5 4.5"/><path d="M13.5 5l-3 14"/>',
   link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
 };
 
@@ -46,8 +47,9 @@ function renderTrafficLights() {
 
 // Barra lateral del Finder: marca la sección que se está viendo
 function renderSidebar() {
-  const sections = ["about", "projects", "stack", "contact"].map((id) =>
-    el("li", {},
+  const sections = ["about", "projects", "stack", "dev", "contact"].map((id) =>
+    // "En desarrollo" solo sale aquí en móvil: en ordenador es la carpeta del escritorio
+    el("li", { class: id === "dev" ? "sidebar__mobile" : null },
       el("button", { type: "button", class: "sidebar__item", "data-open": id, "aria-current": id === Finder.current ? "page" : null },
         svgIcon(SIDEBAR_ICONS[id]), I18N.t(`menu.${id}`)))
   );
@@ -100,9 +102,9 @@ function renderProjects() {
   ));
 }
 
-// Papelera: mismos iconos que Proyectos, pero apagados
-function renderTrash() {
-  document.getElementById("trash-grid").replaceChildren(...TRASH.map((p) =>
+// Papelera y carpeta "En desarrollo": iconos con su frase debajo
+function renderFolder(gridId, projects) {
+  document.getElementById(gridId).replaceChildren(...projects.map((p) =>
     el("li", {},
       el("button", { type: "button", class: "icon-grid__item", "data-project": p.id },
         el("img", { src: p.icon, alt: "", width: 72, height: 72, draggable: "false" }),
@@ -133,7 +135,7 @@ function renderStack() {
 
 // Rellena la ventana de detalle con el proyecto elegido
 function renderDetail(id) {
-  const p = [...PROJECTS, ...TRASH].find((project) => project.id === id);
+  const p = [...PROJECTS, ...DEV, ...TRASH].find((project) => project.id === id);
   if (!p) return;
   document.getElementById("detail-title").textContent = I18N.pick(p.name);
 
@@ -155,6 +157,7 @@ function renderDetail(id) {
   if (p.status === "available") note = p.note ? I18N.pick(p.note) : `${I18N.t("detail.requirements")}. ${I18N.t("detail.unsigned")}`;
   if (p.status === "soon") note = I18N.t("detail.soon");
   if (p.status === "private") note = I18N.t("detail.private");
+  if (p.status === "dev") note = I18N.t("detail.dev");
   if (p.status === "discarded") note = I18N.t("detail.discarded");
 
   const body = el("div", {},
@@ -194,7 +197,8 @@ function renderAll() {
   Finder.updateTexts();
   renderProjects();
   renderStack();
-  renderTrash();
+  renderFolder("dev-grid", DEV);
+  renderFolder("trash-grid", TRASH);
   renderDockApps();
   const detail = document.getElementById("win-detail").dataset.showing;
   if (detail) renderDetail(detail);

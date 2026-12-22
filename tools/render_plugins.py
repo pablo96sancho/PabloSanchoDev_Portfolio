@@ -1,12 +1,13 @@
-"""Iconos de BRUTO, DELIRIUM, Switchblade y GRAINDOOR para el portfolio, sacados de sus
+"""Iconos de BRUTO, DELIRIUM, Switchblade, GRAINDOOR y BACKER para el portfolio, sacados de sus
 interfaces y con la silueta de Djoko_vox (igual que GhostVerb):
 
 - BRUTO: el frontal del plugin (panel, tornillos y el knob DRIVE de engranaje).
 - DELIRIUM: la pantalla estéreo del plugin, con un garabato rojo que insinúa una D.
 - Switchblade: el ][ rojo del logo, con la onda de colores de los chops cortada.
 - GRAINDOOR: una onda de audio que se rompe en granos.
+- BACKER: la voz original (rombo blanco) con sus cuatro voces rojas detrás.
 
-Uso: python3 tools/render_plugins.py  →  assets/apps/{bruto,delirium,switchblade,graindoor}.png (256 px)
+Uso: python3 tools/render_plugins.py  →  assets/apps/{bruto,delirium,switchblade,graindoor,backer}.png (256 px)
 """
 import math
 import random
@@ -321,8 +322,30 @@ def graindoor(n=19, start=0.36, bw=4.6, seed=1):
     finish(img, "graindoor")
 
 
+# ---------------------------------------------------------------- BACKER
+# La voz original (el rombo blanco del plugin) con las cuatro voces que genera detrás, en rojo
+def backer():
+    img = background()
+    c = W / 2
+
+    def diamond(dx, k):
+        x, w = c + dx * S, k * 0.72 * S
+        return mask(lambda m: m.polygon([(x, c - k * S), (x + w, c), (x, c + k * S), (x - w, c)], fill=255))
+
+    for dx, k, strength in ((62, 50, 0.4), (-62, 50, 0.4), (34, 64, 0.9), (-34, 64, 0.9)):
+        m = diamond(dx, k)
+        shadow(img, m, 3 * S, 5 * S, 150)
+        glow(img, m, RED, 10 * S, 0.6 * strength)
+        img.paste(tuple(int(v * strength + 30 * (1 - strength)) for v in RED), (0, 0), m)
+    m = diamond(0, 78)
+    shadow(img, m, 3 * S, 8 * S, 230)
+    img.paste(vgradient((W, W), (255, 255, 255), (200, 202, 210)), (0, 0), m)
+    finish(img, "backer")
+
+
 if __name__ == "__main__":
     bruto()
     delirium()
     switchblade()
     graindoor()
+    backer()

@@ -33,6 +33,7 @@ frameworks ni librerías.
 - 🪟 **Ventanas de macOS:** se arrastran, se traen al frente, se amplían con doble clic y se minimizan volando hasta su icono del Dock.
 - 📁 **Un Finder de verdad:** la barra lateral cambia de sección dentro de la misma ventana y las flechas ‹ › van atrás y adelante.
 - ⌨️ **Terminal de contacto:** entiende `help`, `whoami`, `projects`, `email` (y lo copia), `linkedin`, `open stack`, `lang en`… con historial (↑ ↓) y autocompletado (Tab). Debajo hay sugerencias para quien no quiera escribir.
+- 🗂️ **Carpeta "En desarrollo"** en el escritorio, con los proyectos que estoy construyendo ahora.
 - 🧲 **Dock** con efecto lupa al pasar el ratón y rebote al abrir una ventana.
 - 📦 **Widget "Últimas versiones":** lee en directo de la API de GitHub la última release de cada app.
 - 📱 **Móvil:** las ventanas se apilan, el Dock sirve para moverse y la ficha de cada proyecto sube desde abajo.
@@ -53,6 +54,8 @@ frameworks ni librerías.
 | <img src="assets/apps/delirium.png" width="32" /> | DELIRIUM | Plugin de audio: pedalera multiefecto para melodías (C++, JUCE) · *próximamente* |
 | <img src="assets/apps/switchblade.png" width="32" /> | Switchblade | Plugin de audio: sampler y chopper para Ableton Live (C++, JUCE) · *próximamente* |
 | <img src="assets/apps/graindoor.png" width="32" /> | GRAINDOOR | Plugin de audio: efecto granular de texturas (C++, JUCE) · *próximamente* |
+| <img src="assets/apps/neto.png" width="32" /> | NETO | App de iPhone para llevar las cuentas (Swift, SwiftUI) · *en desarrollo* |
+| <img src="assets/apps/backer.png" width="32" /> | BACKER | Plugin de audio: dobles, armonías y adlibs (C++, JUCE) · *en desarrollo* |
 | <img src="assets/apps/tienda.png" width="32" /> | djokobeatz.com | Pagos con Stripe, archivos en Cloudflare R2 y descargas firmadas (pagos desactivados por ahora; la web es mi portfolio musical) |
 
 ## Cómo está hecha
@@ -104,6 +107,10 @@ python3 tools/render_logo.py
 ## Créditos
 
 - Logos de tecnologías: [Simple Icons](https://simpleicons.org) (CC0).
+- Fondos de escritorio, recortados y ajustados de tamaño:
+  - [Complejo de la nebulosa de Carina](https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/), telescopio Nancy Grace Roman. NASA, STScI, Caltech/IPAC; procesado: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA Goddard).
+  - [Nebulosa de Orión](https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/), telescopio Nancy Grace Roman. NASA, STScI, Caltech/IPAC; procesado: Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Dario Fadda (STScI), Maxime Rizzo (NASA Goddard).
+  - [Acantilados Cósmicos](https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/), telescopio James Webb. NASA, ESA, CSA, STScI.
 
 ---
 

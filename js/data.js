@@ -13,7 +13,7 @@ const VOX_PAGE = "https://www.djokobeatz.com/plugins/djoko-vox";
 // Enlace de descarga directa del instalador de una app
 const dmg = (app) => `${GITHUB}/${app}/releases/latest/download/${app}-Installer.dmg`;
 
-// status: "available" | "soon" | "private" | "discarded" (solo en TRASH)
+// status: "available" | "soon" | "private" | "dev" (solo en DEV) | "discarded" (solo en TRASH)
 // page: página de descarga fuera de GitHub · note: nota propia de la ficha (si no, la de las apps)
 // release.url: adónde lleva el widget si no hay repo público
 const PROJECTS = [
@@ -127,6 +127,28 @@ const PROJECTS = [
     description: { es: "La web de djokobeatz.com, hecha desde cero con una tienda completa: carrito, pago con Stripe Checkout y entrega automática con enlaces de descarga firmados que caducan a los 10 minutos, servidos desde un bucket privado de Cloudflare R2. Precios, licencias y archivos se validan siempre en el servidor, y se compra sin crear cuenta. Ahora mismo los pagos están desactivados y la web es el portfolio de mi faceta de productor musical, pero la tienda sigue configurada y lista para activarse.", en: "The djokobeatz.com website, built from scratch with a complete store: cart, Stripe Checkout payments and automatic delivery through signed download links that expire after 10 minutes, served from a private Cloudflare R2 bucket. Prices, licences and files are always validated on the server, and you can buy without an account. Payments are switched off for now and the site works as the portfolio for my music production work, but the store is still set up and ready to go live." },
     tech: ["Next.js", "TypeScript", "Stripe", "Cloudflare R2", "Vercel"],
     site: "https://djokobeatz.com",
+  },
+];
+
+// Carpeta "En desarrollo" del escritorio: lo que estoy construyendo ahora
+const DEV = [
+  {
+    id: "neto",
+    name: "NETO",
+    icon: "assets/apps/neto.png",
+    status: "dev",
+    tagline: { es: "App de iPhone para llevar tus cuentas sin Excel.", en: "An iPhone app to track your money without a spreadsheet." },
+    description: { es: "Nació de mi plantilla de Excel y hace las mismas cuentas, pero apuntando un gasto en menos de 5 segundos. Enseña cuánto ahorras cada mes y a dónde va el dinero, con gráficos, presupuestos y un objetivo de ahorro. El sueldo o el alquiler se apuntan solos, puede rellenar un gasto escaneando el ticket, y tiene widgets, Siri y Face ID. También importa la plantilla de Excel y exporta cada año a CSV.", en: "It grew out of my own Excel template and does the same maths, but logging an expense takes under 5 seconds. It shows how much you save each month and where the money goes, with charts, budgets and a savings goal. Salary and rent log themselves, it can fill in an expense by scanning the receipt, and it has widgets, Siri and Face ID. It also imports the Excel template and exports any year to CSV." },
+    tech: ["Swift 6", "SwiftUI", "SwiftData", "Swift Charts", "iOS 18+"],
+  },
+  {
+    id: "backer",
+    name: "BACKER",
+    icon: "assets/apps/backer.png",
+    status: "dev",
+    tagline: { es: "Plugin de audio: dobles, armonías y adlibs.", en: "Audio plugin: doubles, harmonies and ad-libs." },
+    description: { es: "Un efecto para Ableton Live que coge una voz ya afinada y genera hasta 4 voces más a su alrededor. Tiene tres modos: DOUBLE abre la voz en estéreo con dobles, HARMONY añade armonías que siempre caen en la escala y ADLIB le da carácter con pitch, efecto teléfono, distorsión y delay. Las voces se colocan arrastrando puntos en un escenario, y trae 24 presets de fábrica.", en: "An effect for Ableton Live that takes an already tuned vocal and generates up to 4 more voices around it. It has three modes: DOUBLE widens the vocal in stereo with doubles, HARMONY adds harmonies that always stay in the scale, and ADLIB gives it character with pitch, a telephone effect, distortion and delay. You place the voices by dragging points on a stage, and it comes with 24 factory presets." },
+    tech: ["C++20", "JUCE 8", "VST3 · AU"],
   },
 ];
 

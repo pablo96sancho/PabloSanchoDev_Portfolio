@@ -1,9 +1,9 @@
 /*
- * Finder: una sola ventana con cuatro paneles (Sobre mí, Proyectos, Stack y Papelera).
+ * Finder: una sola ventana con cinco paneles (Sobre mí, Proyectos, Stack, En desarrollo y Papelera).
  * La barra lateral cambia de panel y las flechas ‹ › van atrás y adelante.
  */
 
-const SECTIONS = ["about", "projects", "stack", "trash"];
+const SECTIONS = ["about", "projects", "stack", "dev", "trash"];
 
 const Finder = {
   current: "about",
@@ -59,6 +59,7 @@ const Finder = {
     const counts = {
       projects: PROJECTS.length,
       stack: STACK.reduce((total, group) => total + group.items.length, 0),
+      dev: DEV.length,
       trash: TRASH.length,
     };
     const n = counts[this.current];

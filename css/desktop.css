@@ -37,10 +37,16 @@
   justify-content: space-between;
   height: var(--menubar-h);
   padding: 0 10px;
-  background: var(--glass-bar);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
   font-size: 13px;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.45); /* transparente como en macOS: la sombra ayuda a leer */
+}
+
+.menubar svg {
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.45));
+}
+
+.lang button[aria-pressed="true"] {
+  text-shadow: none;
 }
 
 .menubar__left,
@@ -210,6 +216,46 @@
   from { opacity: 0; transform: translateY(14px); }
 }
 
+/* ---------- Carpeta del escritorio ---------- */
+.desktop-folder {
+  position: absolute;
+  top: calc(var(--menubar-h) + 18px);
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 112px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  animation: fade-up 0.8s 0.6s both cubic-bezier(.2, .8, .2, 1);
+}
+
+.desktop-folder span {
+  padding: 1px 7px;
+  border-radius: 6px;
+}
+
+/* Como al seleccionar un icono en macOS */
+.desktop-folder:hover img,
+.desktop-folder:focus-visible img {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.desktop-folder:hover span,
+.desktop-folder:focus-visible span {
+  background: var(--accent);
+  text-shadow: none;
+}
+
+.sidebar__mobile {
+  display: none;
+}
+
 /* ---------- Dock ---------- */
 .dock {
   position: fixed;
@@ -218,17 +264,33 @@
   z-index: 1000;
   transform: translateX(-50%);
   padding: 8px 10px;
+  animation: dock-in 0.7s 0.1s backwards cubic-bezier(.2, .8, .2, 1);
+}
+
+/* El cristal va aparte para ensancharse sin recolocar los iconos */
+.dock__glass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   border-radius: 28px;
   background: rgba(40, 40, 46, 0.35);
   border: 0.5px solid var(--glass-stroke);
   box-shadow: inset 0 1px 0 var(--glass-shine), 0 10px 40px rgba(0, 0, 0, 0.4);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  animation: dock-in 0.7s 0.1s both cubic-bezier(.2, .8, .2, 1);
+}
+
+.dock__glass,
+.dock__list {
+  animation: dock-fade 0.7s 0.1s backwards cubic-bezier(.2, .8, .2, 1);
 }
 
 @keyframes dock-in {
-  from { opacity: 0; transform: translate(-50%, 40px); }
+  from { transform: translate(-50%, 40px); }
+}
+
+@keyframes dock-fade {
+  from { opacity: 0; }
 }
 
 .dock__list {
@@ -239,22 +301,30 @@
 }
 
 .dock__item {
-  --s: 1;
+  --s: 1; /* tamaño del icono, lo cambia js/dock.js */
   position: relative;
   display: block;
-  width: calc(var(--dock-icon) * var(--s));
-  height: calc(var(--dock-icon) * var(--s));
-  transition: width 0.18s ease-out, height 0.18s ease-out;
+  width: var(--dock-icon);
+  height: var(--dock-icon);
 }
 
+/* Se dibuja ya al tamaño máximo y se encoge con scale: así se ve nítido cuando crece */
 .dock__icon {
-  width: 100%;
-  height: 100%;
+  --dock-max: 1.6; /* igual que MAX_SCALE en js/dock.js */
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--dock-icon) * var(--dock-max));
+  height: calc(var(--dock-icon) * var(--dock-max));
+  margin-left: calc(var(--dock-icon) * var(--dock-max) / -2);
+  transform: scale(calc(var(--s) / var(--dock-max)));
+  transform-origin: 50% 100%;
+  will-change: transform;
 }
 
 img.dock__icon {
   object-fit: contain;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 6.4px 12.8px rgba(0, 0, 0, 0.35));
 }
 
 /* Punto de "app abierta" */
@@ -282,6 +352,7 @@ img.dock__icon {
   position: absolute;
   left: 50%;
   bottom: calc(100% + 14px);
+  translate: 0 calc(var(--dock-icon) * (1 - var(--s))); /* sube con el icono */
   transform: translate(-50%, 4px);
   padding: 4px 10px;
   border-radius: 8px;
@@ -306,9 +377,9 @@ img.dock__icon {
 }
 
 @keyframes dock-bounce {
-  0%, 50%, 100% { transform: translateY(0); }
-  25% { transform: translateY(-22px); }
-  75% { transform: translateY(-10px); }
+  0%, 50%, 100% { translate: 0 0; }
+  25% { translate: 0 -22px; }
+  75% { translate: 0 -10px; }
 }
 
 .dock__divider {
@@ -330,6 +401,14 @@ img.dock__icon {
     0 4px 10px rgba(0, 0, 0, 0.35);
 }
 
+/* En el Dock el icono se dibuja a 1.6x, así que su sombra también */
+.dock__icon.icon {
+  box-shadow:
+    inset 0 1.6px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 0 0.8px rgba(255, 255, 255, 0.12),
+    0 6.4px 16px rgba(0, 0, 0, 0.35);
+}
+
 .icon svg {
   width: 56%;
   height: 56%;
@@ -348,13 +427,15 @@ img.dock__icon {
 .icon--terminal svg { stroke: #E6E6E6; stroke-width: 2.2; }
 
 @media (prefers-reduced-motion: reduce) {
-  .wallpaper,
-  .dock__item {
+  .wallpaper {
     transition: none;
   }
 
   .widget,
-  .dock {
+  .desktop-folder,
+  .dock,
+  .dock__glass,
+  .dock__list {
     animation: none;
   }
 }

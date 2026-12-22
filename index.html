@@ -73,6 +73,12 @@
       <ul class="releases" id="releases"></ul>
     </aside>
 
+    <!-- Carpeta del escritorio: abre el panel "En desarrollo" del Finder -->
+    <button type="button" class="desktop-folder" data-open="dev">
+      <img src="assets/folder.png" alt="" width="72" height="72" draggable="false">
+      <span data-i18n="menu.dev">En desarrollo</span>
+    </button>
+
     <!-- ---------- Ventana Finder: Sobre mí, Proyectos y Stack ---------- -->
     <!-- La barra lateral cambia de panel dentro de la misma ventana (js/finder.js) -->
     <section class="window finder" id="win-finder" data-window="finder" aria-labelledby="finder-title">
@@ -128,12 +134,18 @@
             <ul class="icon-grid" id="projects-grid"></ul>
           </div>
           <div class="pane" data-pane="stack" id="stack-content" hidden></div>
+          <div class="pane" data-pane="dev" hidden>
+            <div class="trash-bar">
+              <p class="trash-bar__text" data-i18n="dev.intro"></p>
+            </div>
+            <ul class="icon-grid icon-grid--wide" id="dev-grid"></ul>
+          </div>
           <div class="pane" data-pane="trash" hidden>
             <div class="trash-bar">
               <p class="trash-bar__text" id="trash-text" data-i18n="trash.intro"></p>
               <button type="button" class="button" id="trash-empty" data-i18n="trash.empty">Vaciar</button>
             </div>
-            <ul class="icon-grid icon-grid--trash" id="trash-grid"></ul>
+            <ul class="icon-grid icon-grid--wide icon-grid--trash" id="trash-grid"></ul>
           </div>
         </div>
         <p class="finder__status" id="finder-status"></p>
@@ -168,6 +180,7 @@
 
   <!-- ============ Dock ============ -->
   <nav class="dock" id="dock" aria-label="Dock">
+    <div class="dock__glass" aria-hidden="true"></div>
     <ul class="dock__list">
       <li><button type="button" class="dock__item" data-open="about" data-i18n-aria="menu.about" aria-label="Sobre mí">
         <span class="dock__icon icon icon--about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.8-4.2 3.8-6.5 7.5-6.5s6.7 2.3 7.5 6.5"/></svg></span>

@@ -196,7 +196,7 @@ const Windows = {
       const id = btn.dataset.open;
       const isSection = SECTIONS.includes(id);
       const win = this.get(isSection ? "finder" : id);
-      const running = win.classList.contains("is-open") && (!isSection || Finder.current === id);
+      const running = win.classList.contains("is-open") && (!isSection || (Finder.current === id || (Finder.current === "dev" && id === "projects")));
       btn.classList.toggle("is-running", running);
     });
     const detail = this.get("detail");

@@ -2,11 +2,18 @@
  * Arranque: idioma, contenido, ventanas iniciales, reloj, fondo y clics.
  */
 
-const WALLPAPERS = ["assets/wallpapers/gargantua.jpg", "assets/wallpapers/singularity.jpg"];
+// Fotos de la NASA. El crédito sale al dejar el ratón sobre el botón del planeta
+const WALLPAPERS = ["assets/wallpapers/carina-roman.jpg", "assets/wallpapers/orion-roman.jpg", "assets/wallpapers/cosmic-cliffs-webb.jpg"];
+const WALLPAPER_CREDITS = [
+  "Carina Nebula Complex · Roman · NASA, STScI, Caltech/IPAC",
+  "Orion Nebula · Roman · NASA, STScI, Caltech/IPAC",
+  "Cosmic Cliffs · Webb · NASA, ESA, CSA, STScI",
+];
 const START_WINDOWS = ["contact", "finder"]; // la última queda delante
 
 // ---------- Fondo de escritorio ----------
 function setWallpaper(index, animate) {
+  document.getElementById("wallpaper-btn").title = WALLPAPER_CREDITS[index];
   const box = document.getElementById("wallpaper");
   const layer = el("div", { class: "wallpaper__layer", style: `background-image: url("${WALLPAPERS[index]}")` });
   box.append(layer);
@@ -26,7 +33,11 @@ function initWallpaper() {
   document.getElementById("wallpaper-btn").addEventListener("click", () => {
     index = (index + 1) % WALLPAPERS.length;
     try { localStorage.setItem("wallpaper", index); } catch (e) { /* sin almacenamiento */ }
-    setWallpaper(index, true);
+    // Se espera a que cargue la imagen para que el fundido no pase por negro
+    const chosen = index;
+    const img = new Image();
+    img.src = WALLPAPERS[chosen];
+    img.decode().catch(() => {}).then(() => { if (chosen === index) setWallpaper(chosen, true); });
   });
 }
 
@@ -36,6 +47,8 @@ function initParallax() {
   let frame = null;
   window.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse" || MOBILE.matches || REDUCED_MOTION.matches || frame) return;
+    // Sobre el Dock se queda quieto: mover el fondo obliga a recalcular el desenfoque de todos los cristales
+    if (e.target.closest?.(".dock")) return;
     frame = requestAnimationFrame(() => {
       box.style.setProperty("--px", (e.clientX / window.innerWidth - 0.5).toFixed(3));
       box.style.setProperty("--py", (e.clientY / window.innerHeight - 0.5).toFixed(3));
