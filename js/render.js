@@ -33,12 +33,20 @@ function svgIcon(paths) {
   return span;
 }
 
+// Símbolos de los semáforos, calcados de los de macOS 27 (botón de 14 × 14).
+// El verde lleva dos: triángulos hacia fuera y, con la ventana ampliada, hacia dentro
+const TRAFFIC_GLYPHS = {
+  close: '<path d="M4.5 4.5l5 5M9.5 4.5l-5 5"/>',
+  minimize: '<path d="M4 7h6"/>',
+  maximize: '<path class="traffic__expand" d="M4 4h4.6L4 8.6zM10 10H5.4L10 5.4z"/><path class="traffic__shrink" d="M6.6 6.6H2.6l4-4zM7.4 7.4h4l-4 4z"/>',
+};
+
 function trafficButtons() {
-  return [
-    el("button", { type: "button", class: "traffic__btn traffic__btn--close", "data-action": "close", "aria-label": I18N.t("window.close") }),
-    el("button", { type: "button", class: "traffic__btn traffic__btn--min", "data-action": "minimize", "aria-label": I18N.t("window.minimize") }),
-    el("button", { type: "button", class: "traffic__btn traffic__btn--max", "data-action": "maximize", "aria-label": I18N.t("window.maximize") }),
-  ];
+  return Object.entries(TRAFFIC_GLYPHS).map(([action, glyph]) => {
+    const button = el("button", { type: "button", class: `traffic__btn traffic__btn--${action}`, "data-action": action, "aria-label": I18N.t(`window.${action}`) });
+    button.innerHTML = `<svg viewBox="0 0 14 14" aria-hidden="true">${glyph}</svg>`;
+    return button;
+  });
 }
 
 function renderTrafficLights() {
@@ -147,7 +155,7 @@ function renderDetail(id) {
     actions.append(el("a", { class: "button", href: p.repo, target: "_blank", rel: "noopener" }, I18N.t("detail.code")));
   }
   if (p.page) {
-    actions.append(el("a", { class: "button button--primary", href: p.page, target: "_blank", rel: "noopener" }, I18N.t("detail.page")));
+    actions.append(el("a", { class: "button button--primary", href: p.page, target: "_blank", rel: "noopener" }, I18N.t(p.pageLabel || "detail.page")));
   }
   if (p.site) {
     actions.append(el("a", { class: "button button--primary", href: p.site, target: "_blank", rel: "noopener" }, I18N.t("detail.site")));

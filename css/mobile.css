@@ -63,10 +63,6 @@
     z-index: auto !important;
   }
 
-  .window:not(.is-focused) .traffic__btn--close { background: var(--close); }
-  .window:not(.is-focused) .traffic__btn--min { background: var(--minimize); }
-  .window:not(.is-focused) .traffic__btn--max { background: var(--maximize); }
-
   /* Finder: la barra lateral pasa a ser una fila de pestañas bajo los semáforos */
   .finder__sidebar {
     margin: 0;

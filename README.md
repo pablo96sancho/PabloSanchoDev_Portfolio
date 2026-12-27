@@ -48,12 +48,13 @@ frameworks ni librerías.
 | <img src="assets/apps/cafelero.png" width="32" /> | [Cafelero](https://github.com/pablo96sancho/Cafelero) | Mantiene la pantalla del Mac encendida |
 | <img src="assets/apps/convertbruh.png" width="32" /> | ConvertBRUH | Convierte archivos desde el Finder · *próximamente* |
 | <img src="assets/apps/unrecent.png" width="32" /> | UnRecent | Quita archivos de Recientes sin borrarlos · *próximamente* |
-| <img src="assets/apps/djokovox.png" width="32" /> | [Djoko_vox](https://www.djokobeatz.com/plugins/djoko-vox) | Plugin de audio para grabar voces (C++, JUCE) · gratis por tiempo limitado |
-| <img src="assets/apps/ghostverb.png" width="32" /> | GhostVerb | Plugin de audio de reverse reverb en un clic (C++, JUCE) · *próximamente* |
+| <img src="assets/apps/djokovox.png" width="32" /> | [Djoko_vox](https://www.djokobeatz.com/plugins/djoko-vox) | Plugin de audio para grabar voces (C++, JUCE) · 35 € |
+| <img src="assets/apps/ghostverb.png" width="32" /> | [GhostVerb](https://www.djokobeatz.com/plugins/ghostverb) | Plugin de audio de reverse reverb y vocal stutter en un clic (C++, JUCE) · gratis por tiempo limitado |
 | <img src="assets/apps/bruto.png" width="32" /> | BRUTO | Plugin de audio: saturador para bajos y 808 (C++, JUCE) · *próximamente* |
 | <img src="assets/apps/delirium.png" width="32" /> | DELIRIUM | Plugin de audio: pedalera multiefecto para melodías (C++, JUCE) · *próximamente* |
 | <img src="assets/apps/switchblade.png" width="32" /> | Switchblade | Plugin de audio: sampler y chopper para Ableton Live (C++, JUCE) · *próximamente* |
 | <img src="assets/apps/graindoor.png" width="32" /> | GRAINDOOR | Plugin de audio: efecto granular de texturas (C++, JUCE) · *próximamente* |
+| <img src="assets/apps/velo.png" width="32" /> | Velo | Cámara retro para iPhone con el efecto en directo (Swift, Core Image, Metal) · *en desarrollo* |
 | <img src="assets/apps/neto.png" width="32" /> | NETO | App de iPhone para llevar las cuentas (Swift, SwiftUI) · *en desarrollo* |
 | <img src="assets/apps/backer.png" width="32" /> | BACKER | Plugin de audio: dobles, armonías y adlibs (C++, JUCE) · *en desarrollo* |
 | <img src="assets/apps/tienda.png" width="32" /> | djokobeatz.com | Pagos con Stripe, archivos en Cloudflare R2 y descargas firmadas (pagos desactivados por ahora; la web es mi portfolio musical) |

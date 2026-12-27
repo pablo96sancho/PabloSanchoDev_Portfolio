@@ -7,14 +7,16 @@ const GITHUB = "https://github.com/pablo96sancho";
 const EMAIL = "pablo96sancho@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/pablo-sancho-alegre/";
 
-// Página de descarga de Djoko_vox en djokobeatz.com (su repo es privado)
+// Páginas de los plugins en djokobeatz.com (sus repos son privados)
 const VOX_PAGE = "https://www.djokobeatz.com/plugins/djoko-vox";
+const GHOST_PAGE = "https://www.djokobeatz.com/plugins/ghostverb";
 
 // Enlace de descarga directa del instalador de una app
 const dmg = (app) => `${GITHUB}/${app}/releases/latest/download/${app}-Installer.dmg`;
 
 // status: "available" | "soon" | "private" | "dev" (solo en DEV) | "discarded" (solo en TRASH)
-// page: página de descarga fuera de GitHub · note: nota propia de la ficha (si no, la de las apps)
+// page: página de descarga fuera de GitHub (pageLabel: otro texto para su botón) · note: nota propia de la ficha (si no, la de las apps)
+// release: hace que salga en el widget "Últimas versiones" (sin él, no sale)
 // release.url: adónde lleva el widget si no hay repo público
 const PROJECTS = [
   {
@@ -39,7 +41,6 @@ const PROJECTS = [
     tech: ["Swift", "SwiftUI", "macOS"],
     repo: `${GITHUB}/Cafelero`,
     download: dmg("Cafelero"),
-    release: { version: "v1.1.0", date: "2026-08-19" }, // respaldo si GitHub no responde
   },
   {
     id: "convertbruh",
@@ -67,19 +68,23 @@ const PROJECTS = [
     tagline: { es: "Plugin de audio: channel strip para grabar voces.", en: "Audio plugin: a vocal recording channel strip." },
     description: { es: "Plugin multiefecto para grabar voces de música urbana con pocos controles y sonido «de disco» desde la primera toma. Encadena cinco módulos inspirados en equipos clásicos: previo con EQ, compresor óptico, EQ de aire con de-esser, saturación y reverb/delay. Tiene un modo Tracking con latencia cero para escucharte mientras grabas.", en: "A multi-effect plugin for recording urban-music vocals, with few controls and a record-ready sound from the first take. It chains five modules inspired by classic gear: preamp with EQ, optical compressor, air EQ with de-esser, saturation and reverb/delay. Its zero-latency Tracking mode lets you monitor while you record." },
     tech: ["C++20", "JUCE 8", "VST3 · AU"],
-    // Repo privado: se descarga gratis desde su página de djokobeatz.com
+    // Repo privado: es de pago y se pide desde su página de djokobeatz.com
     page: VOX_PAGE,
-    note: { es: "Gratis por tiempo limitado. Mac (macOS 13 o posterior, Apple Silicon e Intel; AU y VST3) y Windows 10/11 (VST3).", en: "Free for a limited time. Mac (macOS 13 or later, Apple Silicon and Intel; AU and VST3) and Windows 10/11 (VST3)." },
+    pageLabel: "detail.view",
+    note: { es: "35 €, pago único. Se pide desde su página. Mac (macOS 13 o posterior, Apple Silicon e Intel; AU y VST3) y Windows 10/11 (VST3).", en: "€35, one-time payment. Order it from its page. Mac (macOS 13 or later, Apple Silicon and Intel; AU and VST3) and Windows 10/11 (VST3)." },
     release: { version: "v1.2.0", date: "2026-10-28", url: VOX_PAGE },
   },
   {
     id: "ghostverb",
     name: "GhostVerb",
     icon: "assets/apps/ghostverb.png",
-    status: "soon",
-    tagline: { es: "Plugin de audio: reverse reverb en un clic.", en: "Audio plugin: reverse reverb in one click." },
-    description: { es: "Crea solo el efecto reverse reverb, ese riser fantasma que sube justo antes de una palabra. Detecta las sílabas, le aplica reverb a la elegida, invierte la cola y la cuadra al tempo del DAW para que termine justo donde empieza la palabra. Añade curva de subida, tremolo sincronizado y efectos, y el resultado se arrastra al DAW como clip de audio. Usa una reverb FDN propia y tiene tests de DSP.", en: "Builds the reverse reverb effect for you: that ghostly riser that swells right before a word. It detects the syllables, adds reverb to the one you pick, reverses the tail and syncs it to the DAW's tempo so it ends exactly where the word starts. It adds a rise curve, tempo-synced tremolo and effects, and you drag the result into your DAW as an audio clip. It runs on a custom FDN reverb and has DSP tests." },
+    status: "available",
+    tagline: { es: "Plugin de audio: reverse reverb y vocal stutter en un clic.", en: "Audio plugin: reverse reverb and vocal stutter in one click." },
+    description: { es: "Crea solo el efecto reverse reverb, ese riser fantasma que sube justo antes de una palabra. Detecta las sílabas, le aplica reverb a la elegida, invierte la cola y la cuadra al tempo del DAW para que termine justo donde empieza la palabra. La versión 2.0 suma el vocal stutter, las repeticiones de la sílaba antes de la palabra. Tiene curva de subida, tremolo sincronizado y efectos, y el resultado se arrastra al DAW como clip de audio. Usa una reverb FDN propia y tiene tests de DSP.", en: "Builds the reverse reverb effect for you: that ghostly riser that swells right before a word. It detects the syllables, adds reverb to the one you pick, reverses the tail and syncs it to the DAW's tempo so it ends exactly where the word starts. Version 2.0 adds vocal stutter, the syllable repeats that lead into the word. It has a rise curve, tempo-synced tremolo and effects, and you drag the result into your DAW as an audio clip. It runs on a custom FDN reverb and has DSP tests." },
     tech: ["C++20", "JUCE 8", "VST3 · AU"],
+    page: GHOST_PAGE,
+    note: { es: "Gratis por tiempo limitado. Mac (macOS 12 o posterior, Apple Silicon e Intel; AU y VST3) y Windows 10/11 (VST3).", en: "Free for a limited time. Mac (macOS 12 or later, Apple Silicon and Intel; AU and VST3) and Windows 10/11 (VST3)." },
+    release: { version: "v2.0.0", date: "2026-12-21", url: GHOST_PAGE },
   },
   {
     id: "bruto",
@@ -132,6 +137,15 @@ const PROJECTS = [
 
 // Carpeta "En desarrollo" del escritorio: lo que estoy construyendo ahora
 const DEV = [
+  {
+    id: "velo",
+    name: "Velo",
+    icon: "assets/apps/velo.png",
+    status: "dev",
+    tagline: { es: "Una cámara antigua dentro del iPhone.", en: "A vintage camera inside your iPhone." },
+    description: { es: "Hace fotos con aspecto de cámara antigua, con el efecto en directo en el visor y sin editor: la foto sale como sale. Tiene doce cámaras, de la desechable con flash a la instantánea o el fotomatón, con objetivos y carretes que se combinan como en una de verdad. En el modo carrete disparas 24 fotos sin ver ninguna hasta que se revelan, una hora después. El motor de imagen es propio, con Core Image y Metal, y todo se procesa en el iPhone, sin cuentas ni conexión.", en: "It takes photos that look like they came from an old camera, with the effect live in the viewfinder and no editor: what you shoot is what you get. It has twelve cameras, from a disposable with flash to an instant camera or a photo booth, with lenses and film rolls you combine like on a real one. In film roll mode you shoot 24 photos without seeing any until they're developed, an hour later. It runs on its own image engine, built with Core Image and Metal, and everything is processed on the iPhone, with no accounts or connection." },
+    tech: ["Swift 6", "SwiftUI", "SwiftData", "AVFoundation", "Core Image · Metal", "iOS 26+"],
+  },
   {
     id: "neto",
     name: "NETO",

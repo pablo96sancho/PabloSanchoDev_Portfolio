@@ -43,51 +43,84 @@
   user-select: none;
 }
 
-/* ---------- Semáforos ---------- */
+/* ---------- Semáforos ----------
+   Medidas y colores sacados de una ventana real de macOS 27: 14 px, separados 9,
+   con el borde iluminado arriba y abajo y un reflejo suave en la parte de abajo. */
 .traffic {
   display: flex;
-  gap: 8px;
+  gap: 9px;
+  width: max-content; /* los símbolos solo salen con el ratón encima de los botones */
 }
 
 .traffic__btn {
   position: relative;
-  width: 12px;
-  height: 12px;
+  flex: none;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.25);
+  background:
+    radial-gradient(circle at 50% 80%, var(--glow) 12%, transparent 48%),
+    linear-gradient(var(--top), var(--tone) 45%);
+  box-shadow:
+    inset 0 0.75px 0.5px -0.25px var(--rim),
+    inset 0 -0.75px 0.5px -0.25px var(--rim),
+    inset 0 0 0 0.5px color-mix(in srgb, var(--rim) 35%, transparent);
 }
 
-.traffic__btn--close { background: var(--close); }
-.traffic__btn--min { background: var(--minimize); }
-.traffic__btn--max { background: var(--maximize); }
-
-.window:not(.is-focused) .traffic__btn {
-  background: rgba(255, 255, 255, 0.18);
+/* Zona de clic algo más grande que el botón, sin que se pisen entre ellos */
+.traffic__btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px -4.5px;
 }
 
-.traffic:hover .traffic__btn--close { background: var(--close); }
-.traffic:hover .traffic__btn--min { background: var(--minimize); }
-.traffic:hover .traffic__btn--max { background: var(--maximize); }
+.traffic__btn--close { --tone: var(--close); --top: #F9695D; --glow: #EE6A62; --rim: #FFC5B9; --glyph: #950000; }
+.traffic__btn--minimize { --tone: var(--minimize); --top: #FBB400; --glow: #FDD033; --rim: #FBF36C; --glyph: #BB3000; }
+.traffic__btn--maximize { --tone: var(--maximize); --top: #4CC61F; --glow: #4FC43A; --rim: #AEF78D; --glyph: #005A00; }
+
+/* Ventana en segundo plano: grises hasta que se pasa el ratón (en móvil, siempre de color) */
+@media (min-width: 821px) {
+  .window:not(.is-focused) .traffic:not(:hover) .traffic__btn {
+    --tone: rgba(255, 255, 255, 0.17);
+    --top: rgba(255, 255, 255, 0.2);
+    --glow: transparent;
+    --rim: rgba(255, 255, 255, 0.5);
+  }
+}
+
+.traffic__btn:active {
+  filter: brightness(0.8);
+}
 
 /* Símbolos que aparecen al pasar el ratón */
-.traffic__btn::before {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-  color: rgba(0, 0, 0, 0.55);
+.traffic__btn svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--glyph);
+  stroke-width: 2;
+  stroke-linecap: round;
   opacity: 0;
 }
 
-.traffic__btn--close::before { content: "×"; }
-.traffic__btn--min::before { content: "−"; }
-.traffic__btn--max::before { content: "+"; }
+.traffic__btn--maximize svg {
+  fill: var(--glyph);
+  stroke: none;
+}
 
-.traffic:hover .traffic__btn::before {
+.traffic:hover .traffic__btn svg,
+.traffic__btn:focus-visible svg {
   opacity: 1;
+}
+
+.traffic__shrink,
+.window.is-max .traffic__expand {
+  display: none;
+}
+
+.window.is-max .traffic__shrink {
+  display: inline;
 }
 
 /* ---------- Barra de título (Terminal y ficha) ---------- */
