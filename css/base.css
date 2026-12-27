@@ -35,7 +35,7 @@
   --radius-control: 10px;
 
   --menubar-h: 32px; /* igual que MENUBAR_H en js/windows.js */
-  --dock-icon: 54px;
+  --dock-icon: clamp(38px, calc((100vw - 150px) / 18 - 6px), 54px); /* 18 iconos: se encogen si no caben */
 
   --shadow-window:
     0 0 0 0.5px rgba(0, 0, 0, 0.7),

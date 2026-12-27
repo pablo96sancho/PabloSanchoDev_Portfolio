@@ -22,6 +22,7 @@ const SIDEBAR_ICONS = {
   about: '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.8-4.2 3.8-6.5 7.5-6.5s6.7 2.3 7.5 6.5"/>',
   projects: '<path d="M3 7.5a2 2 0 0 1 2-2h4.2l2 2H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   stack: '<path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12.2l8.5 4.5 8.5-4.5"/><path d="M3.5 16.2l8.5 4.5 8.5-4.5"/>',
+  photos: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-4 3.5 2.5L17 11l4 4"/>',
   contact: '<rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7 9.5l3 2.5-3 2.5"/><path d="M12.5 15h4.5"/>',
   dev: '<path d="M8.5 7.5L4 12l4.5 4.5"/><path d="M15.5 7.5L20 12l-4.5 4.5"/><path d="M13.5 5l-3 14"/>',
   link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
@@ -168,6 +169,7 @@ function renderDetail(id) {
   if (p.status === "dev") note = I18N.t("detail.dev");
   if (p.status === "discarded") note = I18N.t("detail.discarded");
 
+  const shots = PHOTOS[p.id] || [];
   const body = el("div", {},
     el("div", { class: "detail__head" },
       el("img", { class: "detail__icon", src: p.icon, alt: "", width: 96, height: 96 }),
@@ -175,6 +177,9 @@ function renderDetail(id) {
         el("h3", { class: "detail__name" }, I18N.pick(p.name)),
         el("p", { class: "detail__tagline" }, I18N.pick(p.tagline)),
         statusBadge(p.status))),
+    shots.length ? el("div", { class: "detail__photos", role: "group", "aria-label": I18N.t("photos.shots") }, ...shots.map(([photo, w, h, text]) =>
+      el("button", { type: "button", "data-photo": photo },
+        el("img", { src: `assets/photos/${photo}-s.webp`, alt: I18N.pick(text), width: w, height: h })))) : null,
     el("p", { class: "detail__text" }, I18N.pick(p.description)),
     el("p", { class: "detail__label" }, I18N.t("detail.tech")),
     el("ul", { class: "chips" }, ...p.tech.map((t) => el("li", { class: "chip" }, t))),
@@ -199,6 +204,30 @@ function renderDockApps() {
   document.getElementById("dock-trash").src = TRASH.length ? "assets/trash-full.png" : "assets/trash.png";
 }
 
+// Widget "Ahora mismo"
+function renderNow() {
+  document.getElementById("now").replaceChildren(...NOW.map((row) => {
+    const p = row.project && [...PROJECTS, ...DEV].find((project) => project.id === row.project);
+    const icon = row.dot
+      ? el("span", { class: "now__dot", "aria-hidden": "true" })
+      : el("img", { class: "release__icon", src: p ? p.icon : row.icon, alt: "", width: 34, height: 34 });
+    return el("li", {},
+      el("button", { type: "button", class: "release", "data-project": p ? p.id : null, "data-open": row.open },
+        icon,
+        el("span", { class: "release__text" },
+          el("span", { class: "release__name" }, p ? I18N.pick(p.name) : I18N.t(row.text)),
+          el("span", { class: "release__date" }, I18N.t(row.label)))));
+  }));
+}
+
+// Vista Previa: el CV en el idioma de la web
+function renderCv() {
+  const page = document.getElementById("cv-page");
+  page.src = `assets/cv/cv-${I18N.lang}.webp`;
+  page.alt = I18N.t("cv.alt");
+  document.getElementById("cv-download").href = `assets/cv/cv-${I18N.lang}.pdf`;
+}
+
 function renderAll() {
   renderSidebar();
   renderTrafficLights();
@@ -208,6 +237,8 @@ function renderAll() {
   renderFolder("dev-grid", DEV);
   renderFolder("trash-grid", TRASH);
   renderDockApps();
+  renderNow();
+  renderCv();
   const detail = document.getElementById("win-detail").dataset.showing;
   if (detail) renderDetail(detail);
 }

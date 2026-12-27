@@ -166,6 +166,14 @@ const DEV = [
   },
 ];
 
+// Widget "Ahora mismo": project = id de un proyecto; open = ventana o sección que abre
+const NOW = [
+  { label: "now.building", project: "velo" },
+  { label: "now.preparing", project: "unrecent" },
+  { label: "now.studying", text: "DAM", icon: "assets/dock/about.png", open: "about" },
+  { label: "now.openSub", text: "now.open", dot: true, open: "contact" },
+];
+
 // Papelera: proyectos que empecé y dejé a medias (se abren desde el Dock)
 const TRASH = [
   {

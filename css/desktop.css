@@ -130,11 +130,16 @@
 }
 
 /* ---------- Widget ---------- */
-.widget {
+.widgets {
   position: absolute;
   top: calc(var(--menubar-h) + 18px);
   left: 24px;
+  display: grid;
+  gap: 14px;
   width: 232px;
+}
+
+.widget {
   padding: 14px 10px 10px;
   border-radius: 24px;
   background: rgba(20, 20, 26, 0.38);
@@ -179,6 +184,21 @@
   text-decoration: none;
 }
 
+.widget button.release {
+  width: 100%;
+  text-align: left;
+}
+
+.now__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: 12px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+}
+
 .release__icon {
   flex: none;
   width: 34px;
@@ -216,11 +236,16 @@
   from { opacity: 0; transform: translateY(14px); }
 }
 
-/* ---------- Carpeta del escritorio ---------- */
-.desktop-folder {
+/* ---------- Iconos del escritorio ---------- */
+.desktop-icons {
   position: absolute;
   top: calc(var(--menubar-h) + 18px);
   right: 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.desktop-folder {
   display: flex;
   flex-direction: column;
   align-items: center;

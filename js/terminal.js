@@ -124,7 +124,7 @@ const Terminal = {
       this.print(I18N.t("term.whoami"));
     },
     ls() {
-      this.print("about.txt   projects/   stack/   dev/   contact.sh", "accent");
+      this.print("about.txt   projects/   stack/   dev/   photos/   notes/   cv.pdf   contact.sh", "accent");
     },
     projects() {
       PROJECTS.forEach((p) => {
@@ -156,7 +156,7 @@ const Terminal = {
       this.print(["  in ", this.link("linkedin.com/in/pablo-sancho-alegre", LINKEDIN)]);
     },
     open(args) {
-      const aliases = { about: "about", "about.txt": "about", projects: "projects", "projects/": "projects", stack: "stack", "stack/": "stack", dev: "dev", "dev/": "dev" };
+      const aliases = { about: "about", "about.txt": "about", projects: "projects", "projects/": "projects", stack: "stack", "stack/": "stack", dev: "dev", "dev/": "dev", photos: "photos", "photos/": "photos", notes: "notes", "notes/": "notes", cv: "cv", "cv.pdf": "cv" };
       const id = aliases[(args[0] || "").toLowerCase()];
       if (!id) return this.print(I18N.t("term.openUsage"), "muted");
       this.print(I18N.t("term.opening", { name: I18N.t(`menu.${id}`) }), "muted");

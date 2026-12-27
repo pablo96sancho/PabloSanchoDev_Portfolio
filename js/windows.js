@@ -15,6 +15,9 @@ const MARGIN = 12;
 const LAYOUT = {
   finder:   { x: 0.18, y: 0.03, w: 760, h: 520 }, // a la derecha del widget
   contact:  { x: 0.66, y: 0.56, w: 560, h: 300 },
+  photos:   { x: 0.24, y: 0.06, w: 840, h: 580 },
+  notes:    { x: 0.30, y: 0.05, w: 760, h: 560 },
+  cv:       { x: 0.42, y: 0.01, w: 600, h: 740 },
   detail:   { x: 0.58, y: 0.12, w: 460, h: null }, // null: alto según el contenido
 };
 
@@ -22,6 +25,9 @@ const LAYOUT = {
 const RESIZABLE = {
   finder:  { w: 560, h: 340 },
   contact: { w: 380, h: 200 },
+  photos:  { w: 520, h: 340 },
+  notes:   { w: 520, h: 300 },
+  cv:      { w: 380, h: 300 },
 };
 
 const EASE ="cubic-bezier(.2, .8, .2, 1)";
@@ -91,10 +97,12 @@ const Windows = {
     if (!win) return;
 
     if (MOBILE.matches) {
-      if (id === "detail") {
+      // Las "sheet" suben desde abajo, de una en una; el resto están apiladas en la página
+      if (win.classList.contains("sheet")) {
+        document.querySelectorAll(".sheet.is-open").forEach((s) => s.classList.remove("is-open"));
         win.classList.add("is-open");
         document.body.classList.add("sheet-open");
-        win.querySelector(".detail__body").scrollTop = 0;
+        win.querySelector(".detail__body, .finder__content, .preview__body").scrollTop = 0;
       } else {
         win.scrollIntoView({ behavior: REDUCED_MOTION.matches ? "auto" : "smooth", block: "start" });
       }
@@ -114,7 +122,7 @@ const Windows = {
 
   close(win) {
     if (MOBILE.matches) {
-      if (win.dataset.window === "detail") {
+      if (win.classList.contains("sheet")) {
         win.classList.remove("is-open");
         document.body.classList.remove("sheet-open");
       }
@@ -170,6 +178,7 @@ const Windows = {
     const target =
       document.querySelector(`.dock [data-open="${id}"]`) ||
       document.querySelector(`.dock [data-project="${project}"]`) ||
+      document.querySelector(`.desktop-icons [data-open="${id}"]`) ||
       document.querySelector('.dock [data-open="projects"]');
     const from = win.getBoundingClientRect();
     const to = target.getBoundingClientRect();

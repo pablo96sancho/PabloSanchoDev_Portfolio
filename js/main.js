@@ -71,9 +71,9 @@ function updateClock() {
 // ---------- Clics (un solo listener para toda la página) ----------
 function initEvents() {
   document.addEventListener("click", (e) => {
-    // Móvil: tocar fuera de la ficha de proyecto la cierra
-    if (document.body.classList.contains("sheet-open") && !e.target.closest("#win-detail")) {
-      Windows.close(Windows.get("detail"));
+    // Móvil: tocar fuera de la hoja abierta (ficha, Fotos, Notas o CV) la cierra
+    if (document.body.classList.contains("sheet-open") && !e.target.closest(".sheet, .spotlight")) {
+      Windows.close(document.querySelector(".sheet.is-open"));
       return;
     }
 
@@ -136,6 +136,10 @@ function init() {
   Dock.init();
   Terminal.init();
   Releases.init();
+  // Después de initEvents: repintan su ventana al hacer clic y el resto de clics ya está atendido
+  Photos.init();
+  Notes.init();
+  Spotlight.init();
   Windows.enableDragging();
   Windows.enableResizing();
 
@@ -149,7 +153,10 @@ function init() {
       Windows.layout();
       laidOut = true;
     }
-    if (MOBILE.matches) document.body.classList.remove("sheet-open");
+    if (MOBILE.matches) {
+      document.body.classList.remove("sheet-open");
+      document.querySelectorAll(".sheet.is-open").forEach((s) => s.classList.remove("is-open"));
+    }
   };
   setMode();
   MOBILE.addEventListener("change", setMode);
