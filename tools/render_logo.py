@@ -1,18 +1,20 @@
 """
-Renderiza el logo (agujero negro tipo Gargantua) en los azules de la web.
+Renderiza el logo: un agujero negro con su disco de acreción, en los azules de la web.
 
   python3 tools/render_logo.py   -> assets/logo-512.png y assets/logo-64.png
 
-Necesita numpy y Pillow. Hay dos versiones con la misma forma:
-  - Realista (logo-512: avatar, apple-touch-icon y README): brillo y vetas de gas.
-  - Plana (logo-64: favicon y barra de menú): bandas de color sólido, se lee mejor en pequeño.
+Necesita numpy y Pillow (en este Mac numpy no está instalado: usar un venv).
 
-Cómo está montado:
-  - Disco de acreción: anillos elípticos muy achatados. La mitad de delante cruza
-    por encima del horizonte y es algo más gruesa.
-  - Lente gravitacional: la parte de atrás del disco se ve como una campana por
-    encima del agujero y otra más fina por debajo. Cada campana es una familia de
-    curvas  |y| = a·exp(-(x/b)²)  y t (0 dentro, 1 fuera) dice en cuál cae cada píxel.
+No está dibujado: se simula. Por cada píxel sale un rayo de luz desde la cámara y se
+sigue su camino, curvado por la gravedad (geodésicas de Schwarzschild). Donde cruza el
+disco, recoge su luz; si cae al agujero, queda negro. La campana de arriba y el arco de
+abajo son la parte trasera del disco, que la gravedad deja ver por encima y por debajo.
+
+Unidades: radio del agujero (horizonte) = 1. La sombra que se ve mide unas 2,6.
+
+Dos versiones con la misma física:
+  - Realista (logo-512: avatar, apple-touch-icon y README): vetas de gas y resplandor.
+  - Pequeña (logo-64: favicon y barra de menú): disco más corto y sin vetas, para que se lea.
 """
 
 from pathlib import Path
@@ -21,21 +23,12 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-SS = 1024            # resolución de trabajo (luego se reduce)
-R = 0.27             # radio del horizonte (la imagen va de -1 a 1)
-E = 0.11             # achatamiento de los anillos del disco
+CAMERA = 40.0        # distancia de la cámara
 TILT = 10            # grados; el disco baja hacia la izquierda
 
-lin = np.linspace(-1, 1, SS)
-x, y = np.meshgrid(lin, lin)
-y = y + 0.02         # el centro, un pelín más arriba
-r = np.hypot(x, y)
-
-# Colores: los de la web (acento #0A84FF)
-NAVY = (0.02, 0.09, 0.28)
-BLUE = (0.04, 0.52, 1.0)
-SKY = (0.39, 0.82, 1.0)
-WHITE = (0.93, 0.97, 1.0)
+# Intensidad de la luz -> azul oscuro, acento de la web (#0A84FF), celeste y blanco
+STOPS = np.array([0, .22, .48, .74, 1])
+COLORS = np.array([[0.01, 0.20, 0.66], [0.02, 0.34, 0.92], [0.10, 0.58, 1.0], [0.56, 0.84, 1.0], [1, 1, 1]])
 
 
 def smoothstep(a, b, v):
@@ -44,72 +37,117 @@ def smoothstep(a, b, v):
 
 
 def blur(img, sigma):
-    """Desenfoque gaussiano con FFT (imagen en gris o con canales)."""
-    f = np.fft.fftfreq(img.shape[0])
-    k = np.exp(-2 * (np.pi * sigma) ** 2 * (f[:, None] ** 2 + f[None, :] ** 2))
-    if img.ndim == 2:
-        return np.real(np.fft.ifft2(np.fft.fft2(img) * k))
-    return np.dstack([np.real(np.fft.ifft2(np.fft.fft2(img[..., c]) * k)) for c in range(img.shape[2])])
+    """Desenfoque gaussiano con FFT."""
+    fy = np.fft.fftfreq(img.shape[0])[:, None]
+    fx = np.fft.fftfreq(img.shape[1])[None, :]
+    k = np.exp(-2 * (np.pi * sigma) ** 2 * (fy ** 2 + fx ** 2))
+    return np.real(np.fft.ifft2(np.fft.fft2(img) * k))
 
 
-def bell(a0, a1, b0, b1):
-    """t de cada píxel en una familia de campanas |y| = a_t·exp(-(x/b_t)²), por bisección."""
-    h = np.abs(y)
-    lo = np.full(x.shape, -0.6)
-    hi = np.full(x.shape, 1.6)
-    for _ in range(30):
-        mid = (lo + hi) / 2
-        val = (a0 + (a1 - a0) * mid) * np.exp(-(x / (b0 + (b1 - b0) * mid)) ** 2)
-        lo = np.where(val < h, mid, lo)
-        hi = np.where(val < h, hi, mid)
-    return (lo + hi) / 2
+def trace(size, view, incline, inner, outer):
+    """Lanza los rayos. Devuelve la sombra y los cruces con el disco (radio, ángulo, brillo Doppler)."""
+    lin = np.linspace(-view, view, size, dtype=np.float32)
+    sx, sy = [a.ravel() for a in np.meshgrid(lin, -lin)]
+    a = np.radians(incline)                     # 90 = disco de canto
+    eye = np.array([0, np.cos(a), np.sin(a)]) * CAMERA
+    fwd = -eye / CAMERA
+    up = np.array([0, np.sin(a), -np.cos(a)])
+
+    pos = np.stack([np.full_like(sx, eye[i]) for i in range(3)])
+    vel = np.stack([fwd[0] * CAMERA + sx, fwd[1] * CAMERA + sy * up[1], fwd[2] * CAMERA + sy * up[2]])
+    vel = (vel / np.linalg.norm(vel, axis=0)).astype(np.float32)
+    pos = pos.astype(np.float32)
+    h2 = (np.cross(pos, vel, axis=0) ** 2).sum(0)
+
+    shadow = np.zeros(sx.size, bool)
+    hits = []                                   # hasta 3 cruces por rayo: (índices, radio, ángulo, doppler)
+    live = np.arange(sx.size)
+    for _ in range(900):
+        r = np.sqrt((pos ** 2).sum(0))
+        dt = np.clip(0.035 * r, 0.02, 1.2) * np.where(r < 4, 0.7, 1)
+        half = vel - 0.75 * dt * h2 * pos / r ** 5
+        new = pos + half * dt
+        nr = np.sqrt((new ** 2).sum(0))
+        nvel = half - 0.75 * dt * h2 * new / nr ** 5
+
+        cross = np.flatnonzero(pos[1] * new[1] < 0)
+        if cross.size:
+            k = pos[1, cross] / (pos[1, cross] - new[1, cross])
+            p = pos[:, cross] + (new[:, cross] - pos[:, cross]) * k
+            rad = np.hypot(p[0], p[2])
+            ok = (rad > inner) & (rad < outer)
+            cross, p, rad = cross[ok], p[:, ok], rad[ok]
+            d = nvel[:, cross] / np.linalg.norm(nvel[:, cross], axis=0)
+            speed = np.sqrt(0.5 / (rad - 1))    # velocidad de la órbita
+            along = speed * (d[0] * -p[2] + d[2] * p[0]) / rad
+            g = np.sqrt(1 - 1 / rad) * np.sqrt(1 - speed ** 2) / (1 - along)
+            hits.append((live[cross], rad, np.arctan2(p[2], p[0]), g))
+
+        fell = nr < 1.02
+        shadow[live[fell]] = True
+        keep = ~fell & ~((nr > CAMERA * 0.6) & ((new * nvel).sum(0) > 0))
+        pos, vel, h2, live = new[:, keep], nvel[:, keep], h2[keep], live[keep]
+        if not live.size:
+            break
+    return shadow.reshape(size, size), hits
 
 
-# --- Geometría común ---
-front = y >= 0
-A = np.hypot(x, y / np.where(front, E * 1.5, E))        # radio del anillo del disco
+def gas(rad, ang, amount, seed=11):
+    """Vetas del gas: anillos finos que se retuercen un poco, porque lo de dentro gira más deprisa."""
+    if not amount:
+        return np.ones_like(rad)
+    rng = np.random.default_rng(seed)
+    swirl = ang + 9 / np.sqrt(rad)
+    s = np.zeros_like(rad)
+    for i in range(16):
+        f = 1.6 * 1.24 ** i
+        m = rng.integers(1, 5)
+        s += np.sin(f * rad + rng.uniform(0.3, 1.1) * np.sin(m * swirl + rng.uniform(0, 6.3)) + rng.uniform(0, 6.3)) / (1 + 0.09 * i)
+    return np.exp(amount * s / 2.6)
 
 
-def disk_param(outer):
-    """t del disco: 0 en el borde interior, 1 en el exterior (outer = radio exterior)."""
-    return (A - 0.36) / (outer - 0.36)
+def render(size, view, incline, inner, outer, streaks, glow, gain, doppler=1.6, falloff=1.7, haze=0.6, ring=1.1):
+    shadow, hits = trace(size, view, incline, inner, outer)
+    light = np.zeros(size * size)
+    seen = np.zeros(size * size, int)
+    clear = np.ones(size * size)                # lo que deja pasar el gas que ya se ha cruzado
+    for idx, rad, ang, g in hits:
+        first = seen[idx] < 2                   # del tercer cruce en adelante es más fino que un píxel:
+        seen[idx] += 1                          # eso lo pinta el anillo de abajo
+        idx, rad, ang, g = idx[first], rad[first], ang[first], g[first]
+        edge = smoothstep(inner, inner * 1.12, rad) * smoothstep(outer, outer * haze, rad)
+        texture = gas(rad, ang, streaks)
+        glowing = edge * (inner / rad) ** falloff * texture * g ** doppler
+        light[idx] += clear[idx] * glowing
+        clear[idx] *= 1 - 0.75 * np.clip(edge * texture ** 0.5, 0, 1)
+    light = light.reshape(size, size) * gain
+    front = 1 - clear.reshape(size, size)       # cuánto tapa el disco
+
+    # Anillo de fotones: la luz que da varias vueltas antes de escapar, pegada a la sombra
+    lin = np.linspace(-view, view, size)
+    dist = np.hypot(*np.meshgrid(lin, lin))
+    edge = np.sqrt(shadow.sum() / np.pi) * 2 * view / size
+    light += ring * np.exp(-((dist - edge - 0.02) / 0.035) ** 2) * (1 - front)
+
+    soft = sum(blur(light, s * size) * w for s, w in glow)
+    dark = blur(shadow.astype(float), 0.0008 * size) * (1 - np.clip(front * 1.35, 0, 1))
+    total = light + soft * (1 - 0.9 * dark)
+    tone = 1 - np.exp(-total)
+    rgb = np.dstack([np.interp(tone, STOPS, COLORS[:, c]) for c in range(3)])
+
+    alpha = np.clip(tone * 1.5, 0, 1)
+    solid = np.clip(blur(shadow.astype(float), 0.0008 * size), 0, 1)
+    rgb *= (alpha + (1 - alpha) * (1 - solid))[..., None]  # detrás de lo tenue, dentro de la sombra, negro
+    alpha = np.maximum(alpha, solid)
+    lin = np.linspace(-1, 1, size)
+    alpha *= smoothstep(1.0, 0.86, np.hypot(*np.meshgrid(lin, lin)))  # nada llega al borde
+    rgba = np.dstack([np.clip(rgb, 0, 1), alpha])
+    return Image.fromarray((rgba * 255).round().astype(np.uint8)).rotate(TILT, resample=Image.BICUBIC)
 
 
-disk_t = disk_param(0.93)
-in_disk = (disk_t >= 0) & (disk_t <= 1)
-top_t = bell(R * 1.1, R * 1.85, R * 1.0, R * 1.55)      # campana de arriba
-in_top = ~front & (top_t >= 0) & (top_t <= 1)
-bot_t = bell(R * 1.05, R * 1.38, R * 0.95, R * 1.2)     # campana de abajo, más fina
-in_bot = front & (bot_t >= 0) & (bot_t <= 1)
-hole = smoothstep(R + 0.004, R - 0.004, r)              # 1 dentro del horizonte
-outside = 1 - hole
-
-
-def streaks(t, strength, octaves, rng):
-    """Ruido a lo largo de t: las vetas del gas."""
-    s = np.zeros_like(t)
-    for i in range(octaves):
-        s += np.sin(t * (14 * 1.7 ** i) * rng.uniform(.85, 1.15) + rng.uniform(0, 6.3)) / (i + 1.4)
-    return 1 + strength * s / 1.6
-
-
-def ramp(v):
-    """Intensidad 0..1 -> azul oscuro, acento, celeste y blanco."""
-    stops = np.array([0, .35, .65, .85, 1])
-    cols = np.array([[0.02, 0.10, 0.35], BLUE, [0.25, 0.70, 1.0], [0.70, 0.90, 1.0], [1, 1, 1]])
-    v = np.clip(v, 0, 1)
-    return np.dstack([np.interp(v, stops, cols[:, c]) for c in range(3)])
-
-
-def to_image(rgb, alpha):
-    rgba = np.dstack([np.clip(rgb, 0, 1), np.clip(alpha, 0, 1)])
-    img = Image.fromarray((rgba * 255).round().astype(np.uint8))
-    return img.rotate(TILT, resample=Image.BICUBIC)
-
-
-def fill_square(img, margin=0.04):
+def fill_square(img, margin=0.02):
     """Recorta lo transparente y centra el dibujo en un cuadrado con poco margen."""
-    box = img.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox()
+    box = img.getchannel("A").point(lambda a: 255 if a > 24 else 0).getbbox()
     img = img.crop(box)
     side = round(max(img.size) * (1 + 2 * margin))
     square = Image.new("RGBA", (side, side))
@@ -117,62 +155,18 @@ def fill_square(img, margin=0.04):
     return square
 
 
-def render_realistic():
-    rng = np.random.default_rng(3)                      # mismas vetas en cada render
-    doppler = 1.25 - 0.35 * np.clip((x + 1) / 2, 0, 1)  # izquierda más brillante
-    disk = np.where(in_disk, np.exp(-disk_t * 2.6) * streaks(disk_t, 0.45, 7, rng), 0) * doppler
-    disk *= smoothstep(1, 0.85, disk_t)
-    top = np.where(in_top, np.exp(-np.maximum(top_t - 0.08, 0) * 3) * smoothstep(0, 0.06, top_t)
-                   * streaks(top_t, 0.4, 6, rng), 0) * doppler
-    bot = np.where(in_bot, 0.55 * np.exp(-bot_t * 3) * smoothstep(0, 0.08, bot_t)
-                   * streaks(bot_t, 0.3, 5, rng), 0)
-    ring = 1.1 * np.exp(-((r - R - 0.008) / 0.006) ** 2)  # anillo de fotones
-
-    light = np.where(front, disk, disk * outside) + (top + bot + ring) * outside
-    glow = blur(light, 0.006 * SS) * 0.6 + blur(light, 0.03 * SS) * 0.5
-    tone = 1 - np.exp(-(light * 1.15 + glow) * 1.6)
-    rgb = ramp(tone)
-    alpha = np.clip(tone * 1.4, 0, 1)
-
-    # Dentro del horizonte todo es negro salvo el disco que pasa por delante
-    fd = 1 - np.exp(-blur(np.where(front, disk, 0), 1.5) * 6)
-    rgb = rgb * outside[..., None] + ramp(fd) * fd[..., None] * hole[..., None]
-    alpha = np.maximum(alpha, hole)
-    alpha *= smoothstep(1.0, 0.9, np.hypot(x, y - 0.02))  # nada llega al borde
-    return to_image(rgb, alpha)
+def realistic(size=1536):
+    return render(size, view=10.6, incline=83.5, inner=2.7, outer=11, streaks=0.55,
+                  glow=[(0.004, .35), (0.016, .3), (0.05, .3)], gain=2.6)
 
 
-def render_flat():
-    disk_t = disk_param(0.78)                           # disco más corto: en pequeño cabe más grande
-
-    def paint(t, mask, levels, rgb, alpha):
-        for lo, hi, color in levels:
-            m = mask & (t >= lo) & (t < hi)
-            rgb[m] = color
-            alpha[m] = 1
-
-    # Cada banda: (desde, hasta, color). Los extremos navy hacen de contorno.
-    levels = [(-0.12, 0, NAVY), (0, 0.18, WHITE), (0.18, 0.45, SKY), (0.45, 0.85, BLUE), (0.85, 1.12, NAVY)]
-    rgb = np.zeros(x.shape + (3,))
-    alpha = np.zeros(x.shape)
-    # De atrás hacia delante: campanas, agujero con su contorno y disco
-    paint(top_t, ~front, levels, rgb, alpha)
-    paint(bot_t, front, [(-0.15, 0, NAVY), (0, 0.55, SKY), (0.55, 1.15, NAVY)], rgb, alpha)
-    edge = r < R + 0.032
-    rgb[edge] = NAVY
-    alpha[edge] = 1
-    rgb[r < R] = 0
-    disk_rgb = np.zeros_like(rgb)
-    disk_alpha = np.zeros_like(alpha)
-    paint(disk_t, np.ones(x.shape, bool), levels, disk_rgb, disk_alpha)
-    visible = (disk_alpha > 0) & (front | ~edge)
-    rgb[visible] = disk_rgb[visible]
-    alpha[visible] = 1
-    return to_image(rgb, alpha)
+def small(size=768):
+    return fill_square(render(size, view=9, incline=79, inner=2.7, outer=6.4, streaks=0,
+                              glow=[(0.01, .3)], gain=2.6, doppler=1.2, falloff=1.7, haze=0.8, ring=0.5))
 
 
 if __name__ == "__main__":
-    for img, size in ((render_realistic(), 512), (fill_square(render_flat()), 64)):
-        out = ROOT / "assets" / f"logo-{size}.png"
-        img.resize((size, size), Image.LANCZOS).save(out, optimize=True)
+    for img, px in ((realistic(), 512), (small(), 64)):
+        out = ROOT / "assets" / f"logo-{px}.png"
+        img.resize((px, px), Image.LANCZOS).save(out, optimize=True)
         print("->", out.relative_to(ROOT))

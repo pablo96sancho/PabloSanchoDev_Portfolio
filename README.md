@@ -76,6 +76,7 @@ js/
   main.js           arranque
 tools/
   render_logo.py    genera el logo del agujero negro (numpy + Pillow)
+  icons/            iconos de Sobre mí y Stack (Icon Composer)
 ```
 
 Algunas cosas que usa: `backdrop-filter` para el cristal de las ventanas, la Web Animations
@@ -97,8 +98,10 @@ el navegador bloquea las máscaras de los logos.
 ## El logo
 
 Es un agujero negro tipo Gargantua (*Interstellar*): el disco cruza por delante y su parte
-trasera se ve curvada por encima y por debajo por la gravedad. No está dibujado a mano, se
-renderiza con [`tools/render_logo.py`](tools/render_logo.py):
+trasera se ve curvada por encima y por debajo por la gravedad. No está dibujado a mano:
+[`tools/render_logo.py`](tools/render_logo.py) simula el camino de cada rayo de luz
+alrededor del agujero (geodésicas de Schwarzschild).
+
 
 ```bash
 pip3 install numpy pillow
@@ -107,6 +110,7 @@ python3 tools/render_logo.py
 
 ## Créditos
 
+- Los iconos del Finder, la Terminal, la carpeta y la papelera son de macOS, de Apple.
 - Logos de tecnologías: [Simple Icons](https://simpleicons.org) (CC0).
 - Fondos de escritorio, recortados y ajustados de tamaño:
   - [Complejo de la nebulosa de Carina](https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/), telescopio Nancy Grace Roman. NASA, STScI, Caltech/IPAC; procesado: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA Goddard).

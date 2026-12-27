@@ -76,6 +76,7 @@ js/
   main.js           startup
 tools/
   render_logo.py    renders the black hole logo (numpy + Pillow)
+  icons/            About and Stack icons (Icon Composer)
 ```
 
 Some of what it uses: `backdrop-filter` for the glass windows, the Web Animations API for
@@ -96,8 +97,10 @@ browser block the logo masks.
 ## The logo
 
 It's a Gargantua-style black hole (*Interstellar*): the disk crosses in front, and its far
-side is bent above and below by gravity. It isn't hand-drawn; it's rendered with
-[`tools/render_logo.py`](tools/render_logo.py):
+side is bent above and below by gravity. It isn't hand-drawn:
+[`tools/render_logo.py`](tools/render_logo.py) simulates the path of every light ray
+around the hole (Schwarzschild geodesics).
+
 
 ```bash
 pip3 install numpy pillow
@@ -106,6 +109,7 @@ python3 tools/render_logo.py
 
 ## Credits
 
+- The Finder, Terminal, folder and trash icons are from macOS, by Apple.
 - Technology logos: [Simple Icons](https://simpleicons.org) (CC0).
 - Wallpapers, cropped and resized:
   - [Carina Nebula Complex](https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/), Nancy Grace Roman Space Telescope. NASA, STScI, Caltech/IPAC; image processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA Goddard).
