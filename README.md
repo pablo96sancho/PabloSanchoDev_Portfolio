@@ -48,7 +48,7 @@ frameworks ni librerías.
 | <img src="assets/apps/cafelero.png" width="32" /> | [Cafelero](https://github.com/pablo96sancho/Cafelero) | Mantiene la pantalla del Mac encendida |
 | <img src="assets/apps/convertbruh.png" width="32" /> | ConvertBRUH | Convierte archivos desde el Finder · *próximamente* |
 | <img src="assets/apps/unrecent.png" width="32" /> | UnRecent | Quita archivos de Recientes sin borrarlos · *próximamente* |
-| <img src="assets/apps/djokovox.png" width="32" /> | [Djoko_vox](https://www.djokobeatz.com/plugins/djoko-vox) | Plugin de audio para grabar voces (C++, JUCE) · 35 € |
+| <img src="assets/apps/djokovox.png" width="32" /> | [Djoko_vox](https://www.djokobeatz.com/plugins/djoko-vox) | Plugin de audio para grabar voces (C++, JUCE) |
 | <img src="assets/apps/ghostverb.png" width="32" /> | [GhostVerb](https://www.djokobeatz.com/plugins/ghostverb) | Plugin de audio de reverse reverb y vocal stutter en un clic (C++, JUCE) · gratis por tiempo limitado |
 | <img src="assets/apps/bruto.png" width="32" /> | BRUTO | Plugin de audio: saturador para bajos y 808 (C++, JUCE) · *próximamente* |
 | <img src="assets/apps/delirium.png" width="32" /> | DELIRIUM | Plugin de audio: pedalera multiefecto para melodías (C++, JUCE) · *próximamente* |

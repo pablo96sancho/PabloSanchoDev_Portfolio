@@ -68,10 +68,10 @@ const PROJECTS = [
     tagline: { es: "Plugin de audio: channel strip para grabar voces.", en: "Audio plugin: a vocal recording channel strip." },
     description: { es: "Plugin multiefecto para grabar voces de música urbana con pocos controles y sonido «de disco» desde la primera toma. Encadena cinco módulos inspirados en equipos clásicos: previo con EQ, compresor óptico, EQ de aire con de-esser, saturación y reverb/delay. Tiene un modo Tracking con latencia cero para escucharte mientras grabas.", en: "A multi-effect plugin for recording urban-music vocals, with few controls and a record-ready sound from the first take. It chains five modules inspired by classic gear: preamp with EQ, optical compressor, air EQ with de-esser, saturation and reverb/delay. Its zero-latency Tracking mode lets you monitor while you record." },
     tech: ["C++20", "JUCE 8", "VST3 · AU"],
-    // Repo privado: es de pago y se pide desde su página de djokobeatz.com
+    // Repo privado: toda la información está en su página de djokobeatz.com
     page: VOX_PAGE,
     pageLabel: "detail.view",
-    note: { es: "35 €, pago único. Se pide desde su página. Mac (macOS 13 o posterior, Apple Silicon e Intel; AU y VST3) y Windows 10/11 (VST3).", en: "€35, one-time payment. Order it from its page. Mac (macOS 13 or later, Apple Silicon and Intel; AU and VST3) and Windows 10/11 (VST3)." },
+    note: { es: "Más información en su página. Mac (macOS 13 o posterior, Apple Silicon e Intel; AU y VST3) y Windows 10/11 (VST3).", en: "More information on its page. Mac (macOS 13 or later, Apple Silicon and Intel; AU and VST3) and Windows 10/11 (VST3)." },
     release: { version: "v1.2.0", date: "2026-10-28", url: VOX_PAGE },
   },
   {
