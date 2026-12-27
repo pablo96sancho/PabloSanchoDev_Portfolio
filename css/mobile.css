@@ -33,6 +33,7 @@
   }
 
   .widgets,
+  .sticky,
   .desktop-icons {
     display: none;
   }

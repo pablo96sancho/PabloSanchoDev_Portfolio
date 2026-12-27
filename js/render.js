@@ -179,7 +179,7 @@ function renderDetail(id) {
         statusBadge(p.status))),
     shots.length ? el("div", { class: "detail__photos", role: "group", "aria-label": I18N.t("photos.shots") }, ...shots.map(([photo, w, h, text]) =>
       el("button", { type: "button", "data-photo": photo },
-        el("img", { src: `assets/photos/${photo}-s.webp`, alt: I18N.pick(text), width: w, height: h })))) : null,
+        el("img", { src: photoSrc(photo, true), alt: I18N.pick(text), width: w, height: h })))) : null,
     el("p", { class: "detail__text" }, I18N.pick(p.description)),
     el("p", { class: "detail__label" }, I18N.t("detail.tech")),
     el("ul", { class: "chips" }, ...p.tech.map((t) => el("li", { class: "chip" }, t))),

@@ -255,6 +255,34 @@ const Windows = {
     });
   },
 
+  // El pósit del escritorio: se arrastra desde cualquier punto y al tocarlo pasa delante
+  enableSticky() {
+    const note = document.getElementById("sticky");
+    let grab = null;
+    note.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      grab = { dx: e.clientX - note.offsetLeft, dy: e.clientY - note.offsetTop };
+      note.style.zIndex = ++this.z;
+      note.setPointerCapture(e.pointerId);
+      document.body.classList.add("is-dragging");
+    });
+    note.addEventListener("pointermove", (e) => {
+      if (!grab) return;
+      const a = this.area();
+      note.style.right = "auto";
+      note.style.left = `${Math.max(0, Math.min(e.clientX - grab.dx, window.innerWidth - note.offsetWidth))}px`;
+      note.style.top = `${Math.max(MENUBAR_H, Math.min(e.clientY - grab.dy, a.bottom - note.offsetHeight))}px`;
+    });
+    const drop = () => {
+      grab = null;
+      document.body.classList.remove("is-dragging");
+    };
+    note.addEventListener("pointerup", drop);
+    note.addEventListener("pointercancel", drop);
+    // Si cambia el tamaño de la página vuelve a su sitio, para que no se quede fuera
+    window.addEventListener("resize", () => ["left", "top", "right"].forEach((side) => { note.style[side] = ""; }));
+  },
+
   // Redimensionar desde los bordes y las esquinas, como en macOS
   enableResizing() {
     const EDGES = ["n", "s", "e", "w", "ne", "nw", "se", "sw"];

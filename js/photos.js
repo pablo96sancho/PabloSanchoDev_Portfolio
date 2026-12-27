@@ -28,6 +28,10 @@ const PHOTOS = {
   unrecent: [["unrecent-1", 680, 856, { es: "La lista de Recientes (archivos de ejemplo)", en: "The Recents list (sample files)" }]],
 };
 
+// Versión de las imágenes: subirla al cambiar una sin cambiarle el nombre
+const PHOTOS_V = 2;
+const photoSrc = (id, small) => `assets/photos/${id}${small ? "-s" : ""}.webp?v=${PHOTOS_V}`;
+
 const Photos = {
   album: null, // id del proyecto, o null para verlas todas
   current: null, // foto abierta en grande, o null para la cuadrícula
@@ -107,7 +111,7 @@ const Photos = {
     if (!photo) {
       return box.replaceChildren(el("ul", { class: "photo-grid" }, ...list.map((p) =>
         el("li", {}, el("button", { type: "button", class: "photo-grid__item", "data-photo": p.id },
-          el("img", { src: `assets/photos/${p.id}-s.webp`, alt: `${I18N.pick(this.project(p.project).name)}: ${I18N.pick(p.text)}`, loading: "lazy", draggable: "false" }))))));
+          el("img", { src: photoSrc(p.id, true), alt: `${I18N.pick(this.project(p.project).name)}: ${I18N.pick(p.text)}`, loading: "lazy", draggable: "false" }))))));
     }
     const arrow = (n, label, sign) => el("button", { type: "button", class: "viewer__arrow", "data-photo-step": n, "aria-label": I18N.t(label) }, sign);
     box.replaceChildren(
@@ -115,7 +119,7 @@ const Photos = {
         el("button", { type: "button", class: "button", "data-photo-back": "" }, `‹ ${album}`),
         list.length > 1 ? el("span", { class: "viewer__count" }, `${list.indexOf(photo) + 1} / ${list.length}`) : null,
         list.length > 1 ? el("span", { class: "viewer__arrows" }, arrow(-1, "photos.prev", "‹"), arrow(1, "photos.next", "›")) : null),
-      el("img", { class: "viewer__img", src: `assets/photos/${photo.id}.webp`, alt: I18N.pick(photo.text), width: photo.w, height: photo.h, draggable: "false" }),
+      el("img", { class: "viewer__img", src: photoSrc(photo.id), alt: I18N.pick(photo.text), width: photo.w, height: photo.h, draggable: "false" }),
       el("p", { class: "viewer__text" }, I18N.pick(photo.text), " ",
         el("button", { type: "button", class: "viewer__link", "data-project": photo.project }, I18N.t("photos.project"))));
   },

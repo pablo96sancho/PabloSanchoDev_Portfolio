@@ -20,7 +20,7 @@
 <br />
 
 <p align="center">
-  <img src="docs/cover.jpg" width="820" alt="The site on desktop, with Finder, Terminal and the Dock, and on mobile with the windows stacked" />
+  <img src="docs/cover.jpg" width="820" alt="The site on desktop, with Finder, Terminal, widgets, a sticky note and the Dock, and on mobile with the windows stacked" />
 </p>
 
 Instead of a scrolling page, the site is a Mac desktop where every section is a window.
@@ -34,8 +34,13 @@ no libraries.
 - 📁 **A real Finder:** the sidebar switches sections inside the same window, and ‹ › go back and forward.
 - ⌨️ **Contact terminal:** understands `help`, `whoami`, `projects`, `email` (and copies it), `linkedin`, `open stack`, `lang es`… with history (↑ ↓) and Tab completion. Suggestions below for anyone who'd rather not type.
 - 🗂️ **"In development" folder** on the desktop, with the projects I'm building right now.
+- 🖼️ **Photos:** one album of screenshots per project, also shown in each project's details.
+- 📝 **Notes:** how I solved three real problems, kept short.
+- 📄 **CV.pdf** on the desktop: opens in its own window and can be downloaded.
+- 🔍 **Spotlight:** ⌘K or the magnifier to search projects, notes and sections.
 - 🧲 **Dock** with hover magnification and a bounce when a window opens.
 - 📦 **"Latest releases" widget:** reads each app's latest release live from the GitHub API.
+- 🟢 **"Right now" widget** with what I'm working on, and a sticky note you can drag around.
 - 📱 **Mobile:** windows stack, the Dock becomes the navigation and each project's details slide up as a sheet.
 - 🌍 **Spanish and English:** picked from the browser language, switchable from the menu bar.
 - ♿ **Accessible:** keyboard-friendly, buttons are labelled for screen readers and it respects "Reduce motion".
@@ -63,7 +68,7 @@ no libraries.
 
 ```
 index.html          menu bar, desktop with the windows, and Dock
-css/                base · desktop · window · sections · terminal · mobile
+css/                base · desktop · window · sections · terminal · mobile · apps
 js/
   i18n.js           every text in Spanish and English
   data.js           projects and stack (adding one = adding an object)
@@ -73,9 +78,14 @@ js/
   dock.js           magnification and bounce
   terminal.js       the terminal and its commands
   widget.js         latest releases from the GitHub API
+  photos.js         screenshot albums
+  notes.js          the "How I built it" notes
+  spotlight.js      search
   main.js           startup
 tools/
   render_logo.py    renders the black hole logo (numpy + Pillow)
+  make_photos.py    prepares the Photos screenshots (Pillow)
+  cv/               builds the PDF CV in both languages
   icons/            About and Stack icons (Icon Composer)
 ```
 
@@ -109,7 +119,7 @@ python3 tools/render_logo.py
 
 ## Credits
 
-- The Finder, Terminal, folder and trash icons are from macOS, by Apple.
+- The Finder, Terminal, Photos, Notes, folder, PDF and trash icons are from macOS, by Apple.
 - Technology logos: [Simple Icons](https://simpleicons.org) (CC0).
 - Wallpapers, cropped and resized:
   - [Carina Nebula Complex](https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/), Nancy Grace Roman Space Telescope. NASA, STScI, Caltech/IPAC; image processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA Goddard).

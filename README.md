@@ -20,7 +20,7 @@
 <br />
 
 <p align="center">
-  <img src="docs/cover.jpg" width="820" alt="La web en ordenador, con el Finder, la Terminal y el Dock, y en móvil con las ventanas apiladas" />
+  <img src="docs/cover.jpg" width="820" alt="La web en ordenador, con el Finder, la Terminal, los widgets, un pósit y el Dock, y en móvil con las ventanas apiladas" />
 </p>
 
 En vez de una página con scroll, la web es un escritorio de Mac: cada sección es una ventana.
@@ -34,8 +34,13 @@ frameworks ni librerías.
 - 📁 **Un Finder de verdad:** la barra lateral cambia de sección dentro de la misma ventana y las flechas ‹ › van atrás y adelante.
 - ⌨️ **Terminal de contacto:** entiende `help`, `whoami`, `projects`, `email` (y lo copia), `linkedin`, `open stack`, `lang en`… con historial (↑ ↓) y autocompletado (Tab). Debajo hay sugerencias para quien no quiera escribir.
 - 🗂️ **Carpeta "En desarrollo"** en el escritorio, con los proyectos que estoy construyendo ahora.
+- 🖼️ **Fotos:** un álbum por proyecto con sus capturas, que también salen en la ficha de cada uno.
+- 📝 **Notas:** cómo resolví tres problemas reales, contado en corto.
+- 📄 **CV.pdf** en el escritorio: se abre en su ventana y se puede descargar.
+- 🔍 **Spotlight:** ⌘K o la lupa para buscar proyectos, notas y secciones.
 - 🧲 **Dock** con efecto lupa al pasar el ratón y rebote al abrir una ventana.
 - 📦 **Widget "Últimas versiones":** lee en directo de la API de GitHub la última release de cada app.
+- 🟢 **Widget "Ahora mismo"** con lo que tengo entre manos, y un pósit que se puede arrastrar.
 - 📱 **Móvil:** las ventanas se apilan, el Dock sirve para moverse y la ficha de cada proyecto sube desde abajo.
 - 🌍 **Español e inglés:** elige según el idioma del navegador y se puede cambiar desde la barra de menú.
 - ♿ **Accesible:** se puede usar con teclado, los botones tienen nombre para lectores de pantalla y respeta "Reducir movimiento".
@@ -63,7 +68,7 @@ frameworks ni librerías.
 
 ```
 index.html          barra de menú, escritorio con las ventanas y Dock
-css/                base · desktop · window · sections · terminal · mobile
+css/                base · desktop · window · sections · terminal · mobile · apps
 js/
   i18n.js           todos los textos en español e inglés
   data.js           proyectos y stack (añadir uno = añadir un objeto)
@@ -73,9 +78,14 @@ js/
   dock.js           efecto lupa y rebote
   terminal.js       la terminal y sus comandos
   widget.js         últimas versiones desde la API de GitHub
+  photos.js         álbumes de capturas
+  notes.js          las notas de "Cómo lo hice"
+  spotlight.js      el buscador
   main.js           arranque
 tools/
   render_logo.py    genera el logo del agujero negro (numpy + Pillow)
+  make_photos.py    prepara las capturas de Fotos (Pillow)
+  cv/               genera el CV en PDF, en los dos idiomas
   icons/            iconos de Sobre mí y Stack (Icon Composer)
 ```
 
@@ -110,7 +120,7 @@ python3 tools/render_logo.py
 
 ## Créditos
 
-- Los iconos del Finder, la Terminal, la carpeta y la papelera son de macOS, de Apple.
+- Los iconos del Finder, la Terminal, Fotos, Notas, la carpeta, el PDF y la papelera son de macOS, de Apple.
 - Logos de tecnologías: [Simple Icons](https://simpleicons.org) (CC0).
 - Fondos de escritorio, recortados y ajustados de tamaño:
   - [Complejo de la nebulosa de Carina](https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/), telescopio Nancy Grace Roman. NASA, STScI, Caltech/IPAC; procesado: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA Goddard).

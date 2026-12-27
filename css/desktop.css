@@ -277,6 +277,25 @@
   text-shadow: none;
 }
 
+/* ---------- Pósit (Notas Adhesivas de macOS) ---------- */
+.sticky {
+  position: absolute;
+  top: calc(var(--menubar-h) + 270px);
+  right: 28px;
+  width: 196px;
+  min-height: 168px;
+  padding: 26px 14px 14px;
+  background: linear-gradient(#FBE56A 14px, #FEF49C 14px);
+  color: #1d1d1f;
+  font: 500 16px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.25), 0 12px 28px rgba(0, 0, 0, 0.4);
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  animation: fade-up 0.8s 0.7s backwards cubic-bezier(.2, .8, .2, 1);
+}
+
 .sidebar__mobile {
   display: none;
 }

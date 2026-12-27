@@ -142,6 +142,7 @@ function init() {
   Spotlight.init();
   Windows.enableDragging();
   Windows.enableResizing();
+  Windows.enableSticky();
 
   updateClock();
   setInterval(updateClock, 15000);

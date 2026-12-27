@@ -1,4 +1,6 @@
-"""Prepara las capturas de la app Fotos: python3 tools/make_photos.py
+"""Prepara las capturas de la app Fotos: python3 tools/make_photos.py [neto-1 neto-2…]
+
+Con nombres, solo rehace esas. Al rehacerlas, subir PHOTOS_V en js/photos.js (por la caché).
 
 Lee las capturas de las carpetas de los proyectos (~/CODE) y deja en assets/photos/ dos versiones
 de cada una: la grande (máximo 1600 px) y la miniatura (-s, 520 px). Al guardarlas de nuevo se
@@ -28,8 +30,12 @@ SHOTS = {
 }
 CROP = {"cafelero-1": (0, 0, 584, 698)}
 # UnRecent: la captura original enseña archivos reales; esta es su interfaz con archivos inventados
-if len(sys.argv) > 1:
-    SHOTS["unrecent-1"] = Path(sys.argv[1])
+# (se pasa la ruta de su captura: unrecent-1=ruta.png)
+args = dict(arg.partition("=")[::2] for arg in sys.argv[1:])
+if "unrecent-1" in args:
+    SHOTS["unrecent-1"] = Path(args["unrecent-1"])
+if args:
+    SHOTS = {name: SHOTS[name] for name in args}
 
 for name, src in SHOTS.items():
     img = Image.open(src).convert("RGBA")

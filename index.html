@@ -85,21 +85,22 @@
     </aside>
     </div>
 
-    <!-- Iconos del escritorio: "En desarrollo" (panel del Finder), "Cómo lo hice" (Notas) y el CV -->
+    <!-- Iconos del escritorio: "En desarrollo" (panel del Finder) y el CV -->
     <div class="desktop-icons">
       <button type="button" class="desktop-folder" data-open="dev">
         <img src="assets/folder.png" alt="" width="72" height="72" draggable="false">
         <span data-i18n="menu.dev">En desarrollo</span>
-      </button>
-      <button type="button" class="desktop-folder" data-open="notes">
-        <img src="assets/folder.png" alt="" width="72" height="72" draggable="false">
-        <span data-i18n="desktop.notes">Cómo lo hice</span>
       </button>
       <button type="button" class="desktop-folder" data-open="cv">
         <img src="assets/pdf.png" alt="" width="72" height="72" draggable="false">
         <span>CV.pdf</span>
       </button>
     </div>
+
+    <!-- Pósit, como los de la app Notas Adhesivas: se puede arrastrar (js/windows.js) -->
+    <aside class="sticky" id="sticky" data-i18n-aria="sticky.label" aria-label="Pósit">
+      <p data-i18n="sticky.text">Un poco cada día. Así ha salido todo lo que hay aquí.</p>
+    </aside>
 
     <!-- ---------- Ventana Finder: Sobre mí, Proyectos y Stack ---------- -->
     <!-- La barra lateral cambia de panel dentro de la misma ventana (js/finder.js) -->
