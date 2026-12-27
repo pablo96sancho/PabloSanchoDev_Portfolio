@@ -57,7 +57,7 @@ const Finder = {
   updateTexts() {
     document.getElementById("finder-title").textContent = I18N.t(`menu.${this.current}`);
     const counts = {
-      projects: PROJECTS.length,
+      projects: LISTED.length,
       stack: STACK.reduce((total, group) => total + group.items.length, 0),
       dev: DEV.length,
       trash: TRASH.length,

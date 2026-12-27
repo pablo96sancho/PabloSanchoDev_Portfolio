@@ -102,7 +102,7 @@ function renderFeatured() {
 function renderProjects() {
   renderFeatured();
   const grid = document.getElementById("projects-grid");
-  grid.replaceChildren(...PROJECTS.filter((p) => !p.featured).map((p) =>
+  grid.replaceChildren(...LISTED.filter((p) => !p.featured).map((p) =>
     el("li", {},
       el("button", { type: "button", class: "icon-grid__item", "data-project": p.id },
         el("img", { src: p.icon, alt: "", width: 72, height: 72, draggable: "false" }),

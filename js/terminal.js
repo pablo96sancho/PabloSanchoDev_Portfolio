@@ -127,7 +127,7 @@ const Terminal = {
       this.print("about.txt   projects/   stack/   dev/   photos/   notes/   cv.pdf   contact.sh", "accent");
     },
     projects() {
-      PROJECTS.forEach((p) => {
+      LISTED.forEach((p) => {
         this.print([I18N.pick(p.name).padEnd(16), el("span", { class: `terminal__status--${p.status}` }, I18N.t(`status.${p.status}`))]);
       });
       this.print("→ open projects", "muted");

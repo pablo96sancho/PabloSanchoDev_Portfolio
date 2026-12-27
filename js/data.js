@@ -139,6 +139,7 @@ const PROJECTS = [
 const DEV = [
   {
     id: "velo",
+    listed: true,
     name: "Velo",
     icon: "assets/apps/velo.png",
     status: "dev",
@@ -148,6 +149,7 @@ const DEV = [
   },
   {
     id: "neto",
+    listed: true,
     name: "NETO",
     icon: "assets/apps/neto.png",
     status: "dev",
@@ -165,6 +167,9 @@ const DEV = [
     tech: ["C++20", "JUCE 8", "VST3 · AU"],
   },
 ];
+
+// Lo que sale en Proyectos: PROJECTS y, de la carpeta "En desarrollo", los que llevan listed
+const LISTED = [...PROJECTS, ...DEV.filter((p) => p.listed)];
 
 // Widget "Ahora mismo": project = id de un proyecto; open = ventana o sección que abre
 const NOW = [
