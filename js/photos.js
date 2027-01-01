@@ -29,7 +29,7 @@ const PHOTOS = {
 };
 
 // Versión de las imágenes: subirla al cambiar una sin cambiarle el nombre
-const PHOTOS_V = 2;
+const PHOTOS_V = 3;
 const photoSrc = (id, small) => `assets/photos/${id}${small ? "-s" : ""}.webp?v=${PHOTOS_V}`;
 
 const Photos = {

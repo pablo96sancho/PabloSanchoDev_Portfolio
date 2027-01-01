@@ -80,11 +80,11 @@ const PROJECTS = [
     icon: "assets/apps/ghostverb.png",
     status: "available",
     tagline: { es: "Plugin de audio: reverse reverb y vocal stutter en un clic.", en: "Audio plugin: reverse reverb and vocal stutter in one click." },
-    description: { es: "Crea solo el efecto reverse reverb, ese riser fantasma que sube justo antes de una palabra. Detecta las sílabas, le aplica reverb a la elegida, invierte la cola y la cuadra al tempo del DAW para que termine justo donde empieza la palabra. La versión 2.0 suma el vocal stutter, las repeticiones de la sílaba antes de la palabra. Tiene curva de subida, tremolo sincronizado y efectos, y el resultado se arrastra al DAW como clip de audio. Usa una reverb FDN propia y tiene tests de DSP.", en: "Builds the reverse reverb effect for you: that ghostly riser that swells right before a word. It detects the syllables, adds reverb to the one you pick, reverses the tail and syncs it to the DAW's tempo so it ends exactly where the word starts. Version 2.0 adds vocal stutter, the syllable repeats that lead into the word. It has a rise curve, tempo-synced tremolo and effects, and you drag the result into your DAW as an audio clip. It runs on a custom FDN reverb and has DSP tests." },
+    description: { es: "Crea solo el efecto reverse reverb, ese riser fantasma que sube justo antes de una palabra. Detecta las sílabas, le aplica reverb a la elegida, invierte la cola y la cuadra al tempo del DAW para que termine justo donde empieza la palabra. La versión 2.0 suma el vocal stutter, las repeticiones de la sílaba antes de la palabra. Tiene curva de subida, cortes a tempo y efectos, y el resultado se arrastra al DAW como clip de audio. Usa una reverb FDN propia y tiene tests de DSP.", en: "Builds the reverse reverb effect for you: that ghostly riser that swells right before a word. It detects the syllables, adds reverb to the one you pick, reverses the tail and syncs it to the DAW's tempo so it ends exactly where the word starts. Version 2.0 adds vocal stutter, the syllable repeats that lead into the word. It has a rise curve, tempo-synced gating and effects, and you drag the result into your DAW as an audio clip. It runs on a custom FDN reverb and has DSP tests." },
     tech: ["C++20", "JUCE 8", "VST3 · AU"],
     page: GHOST_PAGE,
     note: { es: "Gratis por tiempo limitado. Mac (macOS 12 o posterior, Apple Silicon e Intel; AU y VST3) y Windows 10/11 (VST3).", en: "Free for a limited time. Mac (macOS 12 or later, Apple Silicon and Intel; AU and VST3) and Windows 10/11 (VST3)." },
-    release: { version: "v2.0.0", date: "2026-12-21", url: GHOST_PAGE },
+    release: { version: "v2.1.0", date: "2026-12-28", url: GHOST_PAGE },
   },
   {
     id: "tienda",
