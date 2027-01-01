@@ -1,4 +1,4 @@
-"""Iconos de BRUTO, DELIRIUM, Switchblade, GRAINDOOR y BACKER para el portfolio, sacados de sus
+"""Iconos de BRUTO, DELIRIUM, Switchblade, GRAINDOOR, BACKER y FATCAP para el portfolio, sacados de sus
 interfaces y con la silueta de Djoko_vox (igual que GhostVerb):
 
 - BRUTO: el frontal del plugin (panel, tornillos y el knob DRIVE de engranaje).
@@ -6,14 +6,15 @@ interfaces y con la silueta de Djoko_vox (igual que GhostVerb):
 - Switchblade: el ][ rojo del logo, con la onda de colores de los chops cortada.
 - GRAINDOOR: una onda de audio que se rompe en granos.
 - BACKER: la voz original (rombo blanco) con sus cuatro voces rojas detrás.
+- FATCAP: la onda de la voz con manchas de pintura que se cortan en los huecos entre barras.
 
-Uso: python3 tools/render_plugins.py  →  assets/apps/{bruto,delirium,switchblade,graindoor,backer}.png (256 px)
+Uso: python3 tools/render_plugins.py  →  assets/apps/{bruto,delirium,switchblade,graindoor,backer,fatcap}.png (256 px)
 """
 import math
 import random
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 S = 4  # se dibuja a 1024 px y se reduce
@@ -343,9 +344,85 @@ def backer():
     finish(img, "backer")
 
 
+# ---------------------------------------------------------------- FATCAP
+# Variante "B4": la onda de la voz, en blanco, con las tres manchas del logo del plugin.
+# Fuera de la onda salpican enteras; dentro se cortan en los huecos, para que se vean las barras.
+FC_RED, FC_YELLOW, FC_PURPLE = (235, 28, 40), (255, 210, 20), (150, 62, 250)
+
+
+def splat(cx, cy, radius, seed, direction, drops=9):
+    """Mancha con lenguas y gotas (0 = arriba), igual que makeSplat() en el plugin."""
+    rnd = random.Random(seed)
+    tongues = []
+    for i in range(13):
+        a = 2 * math.pi * (i + rnd.uniform(0, 0.8)) / 13
+        towards = 0.5 + 0.5 * math.cos(a - direction)
+        tongues.append((a, rnd.uniform(0.05, 0.3) + 0.75 * towards * rnd.random() ** 1.5, rnd.uniform(0.07, 0.15)))
+    phase = rnd.uniform(0, 6)
+    pts = []
+    for i in range(720):
+        a = 2 * math.pi * i / 720
+        reach = 0.72 + 0.07 * math.sin(2 * a + phase) + 0.05 * math.sin(3 * a - phase)
+        for ta, length, width in tongues:
+            reach += length / (1 + (math.remainder(a - ta, 2 * math.pi) / width) ** 4)
+        pts.append((cx + radius * reach * math.sin(a), cy - radius * reach * math.cos(a)))
+    m = Image.new("L", (W, W), 0)
+    d = ImageDraw.Draw(m)
+    d.polygon(pts, fill=255)
+    for _ in range(drops):
+        a = direction + rnd.uniform(-1, 1) * rnd.uniform(0.3, 1.5)
+        away = rnd.uniform(1.35, 2.0)
+        r = radius * rnd.uniform(0.07, 0.2) * (2.6 - away) / 2
+        d.ellipse(circle(cx + radius * away * math.sin(a), cy - radius * away * math.cos(a), r), fill=255)
+    return m
+
+
+def wet(img, m, color):
+    """Pinta la mancha con volumen: sombra debajo, canto oscuro y brillo arriba a la izquierda."""
+    shadow(img, m, 5 * S, 7 * S, 200)
+    dark = tuple(int(v * 0.62) for v in color)
+    light = tuple(int(v + (255 - v) * 0.45) for v in color)
+    img.paste(dark, (0, 0), m)
+    soft = m.filter(ImageFilter.GaussianBlur(3 * S))
+    up, down = Image.new("L", (W, W), 0), Image.new("L", (W, W), 0)
+    up.paste(soft, (-2 * S, -3 * S))
+    down.paste(soft, (2 * S, 3 * S))
+    img.paste(color, (0, 0), ImageChops.multiply(m, up.point(lambda v: min(255, int(v * 1.35)))))
+    edge = ImageChops.multiply(m, ImageChops.subtract(m, down).point(lambda v: max(0, v - 90)))
+    img.paste(light, (0, 0), edge.filter(ImageFilter.GaussianBlur(1.2 * S)))
+
+
+def voice(n=13, width=196, height=84, bw=5.4):
+    """Máscara de la onda: barras redondeadas con la forma de una frase."""
+    m = Image.new("L", (W, W), 0)
+    d = ImageDraw.Draw(m)
+    for i in range(n):
+        u = i / (n - 1)
+        env = 0.24 + 0.76 * math.exp(-((u - 0.5) / 0.3) ** 2)
+        a = env * (0.86 + 0.14 * math.cos(i * 2.4)) * height * S
+        x = W / 2 + (u - 0.5) * width * S
+        d.rounded_rectangle((x - bw * S, W / 2 - a, x + bw * S, W / 2 + a), bw * S, fill=255)
+    return m
+
+
+def fatcap():
+    img = background()
+    wave = voice()
+    # Con barras tan anchas que se tocan sale la silueta entera; sin las barras, quedan los huecos
+    gaps = ImageChops.multiply(voice(bw=196 / 12 / 2 + 0.6), ImageChops.invert(wave))
+    keep = ImageChops.invert(gaps)
+    shadow(img, wave, 5 * S, 8 * S, 170)
+    img.paste(vgradient((W, W), (255, 255, 255), (196, 198, 206)), (0, 0), wave)
+    for cx, cy, r, seed, a, col in ((70, 104, 40, 4, -0.7, FC_RED), (130, 164, 42, 9, 2.6, FC_YELLOW),
+                                    (188, 100, 42, 31, 0.9, FC_PURPLE)):
+        wet(img, ImageChops.multiply(splat(cx * S, cy * S, r * S, seed, a, 6), keep), col)
+    finish(img, "fatcap")
+
+
 if __name__ == "__main__":
     bruto()
     delirium()
     switchblade()
     graindoor()
     backer()
+    fatcap()
